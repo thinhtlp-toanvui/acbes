@@ -1,0 +1,512 @@
+[
+ {
+  "name": "Steering Committee",
+  "members": [
+   {
+    "name": "Su Dinh Thanh",
+    "role": "",
+    "affiliation": "University of Economics Ho Chi Minh City, Vietnam"
+   },
+   {
+    "name": "Nguyen Trong Hoai",
+    "role": "",
+    "affiliation": "University of Economics Ho Chi Minh City, Vietnam"
+   },
+   {
+    "name": "Huynh Luu Duc Toan",
+    "role": "",
+    "affiliation": "University of Economics Ho Chi Minh City, Vietnam"
+   },
+   {
+    "name": "Ho Hoang Anh",
+    "role": "",
+    "affiliation": "University of Economics Ho Chi Minh City, Vietnam"
+   }
+  ]
+ },
+ {
+  "name": "Honorary Committee",
+  "members": [
+   {
+    "name": "Gabriel S. Lee",
+    "role": "",
+    "affiliation": "University of Regensburg, Germany"
+   },
+   {
+    "name": "Christophe Schinckus",
+    "role": "",
+    "affiliation": "University of the Fraser Valley, Canada"
+   },
+   {
+    "name": "Jo Bensemann",
+    "role": "",
+    "affiliation": "Massey University, New Zealand"
+   },
+   {
+    "name": "Peng-Fei Dai",
+    "role": "",
+    "affiliation": "Wuhan University of Technology, China"
+   },
+   {
+    "name": "Nadia Doytch",
+    "role": "",
+    "affiliation": "City University of New York, United States of America"
+   },
+   {
+    "name": "Marta Gasparin",
+    "role": "",
+    "affiliation": "Copenhagen Business School, Denmark"
+   },
+   {
+    "name": "Almas Heshmati",
+    "role": "",
+    "affiliation": "Jönköping University, Sweden"
+   },
+   {
+    "name": "Erik Hille",
+    "role": "",
+    "affiliation": "HHL Leipzig Graduate School of Management, Germany"
+   },
+   {
+    "name": "Sangho Kim",
+    "role": "",
+    "affiliation": "Ritsumeikan Asia Pacific University, Japan"
+   },
+   {
+    "name": "Subal C Kumbhakar",
+    "role": "",
+    "affiliation": "Binghamton University - SUNY, United States of America"
+   },
+   {
+    "name": "Hon-Kwong Lui",
+    "role": "",
+    "affiliation": "Lingnan University, Hong Kong"
+   },
+   {
+    "name": "Muhammad Ali Nasir",
+    "role": "",
+    "affiliation": "University of Leeds, United Kingdom"
+   },
+   {
+    "name": "Harvey Nguyen",
+    "role": "",
+    "affiliation": "Massey University, New Zealand"
+   },
+   {
+    "name": "Mosi Rosenboim",
+    "role": "",
+    "affiliation": "Ben Gurion University, Israel"
+   },
+   {
+    "name": "Michael Truebestein",
+    "role": "",
+    "affiliation": "Lucerne University of Applied Sciences and Arts, Switzerland"
+   },
+   {
+    "name": "Bin Wang",
+    "role": "",
+    "affiliation": "Monash University, Australia"
+   },
+   {
+    "name": "Bryan Weber",
+    "role": "",
+    "affiliation": "City University of New York, United States of America"
+   },
+   {
+    "name": "Binyam Afewerk Demena",
+    "role": "",
+    "affiliation": "International Institute of Social Studies, Erasmus University Rotterdam, The Netherlands"
+   },
+   {
+    "name": "Mohsen Bahmani-Oskooee",
+    "role": "",
+    "affiliation": "University of Wisconsin Milwaukee, United States of America"
+   },
+   {
+    "name": "Jonathan Batten",
+    "role": "",
+    "affiliation": "RMIT University, Australia"
+   },
+   {
+    "name": "Quan Minh Quoc Binh",
+    "role": "",
+    "affiliation": "Northern Territory Government, Australia"
+   },
+   {
+    "name": "Tony Klein",
+    "role": "",
+    "affiliation": "Chemnitz University of Technology, Germany"
+   },
+   {
+    "name": "Kevin Daly",
+    "role": "",
+    "affiliation": "University of Western Sydney, Australia"
+   },
+   {
+    "name": "Ron Duncan",
+    "role": "",
+    "affiliation": "Australian National University, Australia; University of the South Pacific, Fiji Islands."
+   },
+   {
+    "name": "John W. Goodell",
+    "role": "",
+    "affiliation": "University of Akron, United States"
+   },
+   {
+    "name": "Anders Gustafsson",
+    "role": "",
+    "affiliation": "BI Norwegian Business School - Norway"
+   },
+   {
+    "name": "Neil Hart",
+    "role": "",
+    "affiliation": "University of New South Wales, Australia"
+   },
+   {
+    "name": "Yi-Chen Lan",
+    "role": "",
+    "affiliation": "University of Western Sydney, Australia"
+   },
+   {
+    "name": "Kevin Lang",
+    "role": "",
+    "affiliation": "Boston University, United States of America"
+   },
+   {
+    "name": "Pierre Lefebvre",
+    "role": "",
+    "affiliation": "Université du Québec à Montréal, Canada"
+   },
+   {
+    "name": "Fariborz Moshirian",
+    "role": "",
+    "affiliation": "University of New South Wales, Australia"
+   },
+   {
+    "name": "Nick Nguyen",
+    "role": "",
+    "affiliation": "Auckland University of Technology, New Zealand"
+   },
+   {
+    "name": "Jessica Pan",
+    "role": "",
+    "affiliation": "National University of Singapore, Singapore"
+   },
+   {
+    "name": "Jean-Louis Paré",
+    "role": "",
+    "affiliation": "French Vietnamese Center of Management, Vietnam"
+   },
+   {
+    "name": "Marko Sarstedt",
+    "role": "",
+    "affiliation": "Ludwig Maximilian University of Munich, Germany"
+   },
+   {
+    "name": "Clifford J. Shultz",
+    "role": "",
+    "affiliation": "Loyola University Chicago, United States of America"
+   },
+   {
+    "name": "Peter G. Szilagyi",
+    "role": "",
+    "affiliation": "EDHEC Business School, France"
+   },
+   {
+    "name": "Thomas Wolke",
+    "role": "",
+    "affiliation": "Berlin School of Economics and Law, Germany"
+   },
+   {
+    "name": "Jeff Wongchoti",
+    "role": "",
+    "affiliation": "Massey University, New Zealand"
+   },
+   {
+    "name": "Klaus F. Zimmermann",
+    "role": "",
+    "affiliation": "Bonn University, Germany"
+   },
+   {
+    "name": "Steve Brown",
+    "role": "",
+    "affiliation": "Nottingham Trent University, United Kingdom"
+   },
+   {
+    "name": "Tilman Börgers",
+    "role": "",
+    "affiliation": "University of Michigan, United States of America"
+   },
+   {
+    "name": "Jengchung Victor Chen",
+    "role": "",
+    "affiliation": "National Cheng Kung University, Taiwan"
+   },
+   {
+    "name": "John Christiansen",
+    "role": "",
+    "affiliation": "Copenhagen Business School, Denmark"
+   },
+   {
+    "name": "Steve Conway",
+    "role": "",
+    "affiliation": "University of Leicester, United Kingdom"
+   },
+   {
+    "name": "Ralf Fendel",
+    "role": "",
+    "affiliation": "WHU - Otto Beisheim School of Management, Germany"
+   },
+   {
+    "name": "Guido Friebel",
+    "role": "",
+    "affiliation": "Goethe University in Frankfurt, Germany"
+   },
+   {
+    "name": "Joe Hair",
+    "role": "",
+    "affiliation": "University of South Alabama, United States of America"
+   },
+   {
+    "name": "Xinming He",
+    "role": "",
+    "affiliation": "Durham University, United Kingdom"
+   },
+   {
+    "name": "Sung-Chang Jung",
+    "role": "",
+    "affiliation": "Chonnam National University, Korea"
+   },
+   {
+    "name": "Mohammad Shadab Khalil",
+    "role": "",
+    "affiliation": "National Dong Hwa University, Taiwan"
+   },
+   {
+    "name": "Thai-Ha Le",
+    "role": "",
+    "affiliation": "IPAG Business School, France"
+   },
+   {
+    "name": "Mark Learmonth",
+    "role": "",
+    "affiliation": "Nottingham Trent University, United Kingdom"
+   },
+   {
+    "name": "Kiatanantha Lounkaew",
+    "role": "",
+    "affiliation": "Thammasat University, Thailand"
+   },
+   {
+    "name": "Moinak Maiti",
+    "role": "",
+    "affiliation": "University of the Witwatersrand, South Africa"
+   },
+   {
+    "name": "Navaz Naghavi",
+    "role": "",
+    "affiliation": "Flinders University, Australia"
+   },
+   {
+    "name": "Liem Viet Ngo",
+    "role": "",
+    "affiliation": "University of New South Wales, Australia"
+   },
+   {
+    "name": "Bach Nguyen",
+    "role": "",
+    "affiliation": "University of Exeter, United Kingdom"
+   },
+   {
+    "name": "Liem Nguyen",
+    "role": "",
+    "affiliation": "Westfield State University, United States of America"
+   },
+   {
+    "name": "Georgios Petropoulos",
+    "role": "",
+    "affiliation": "University of Thessaly, Greece"
+   },
+   {
+    "name": "Van Pham",
+    "role": "",
+    "affiliation": "Baylor University, United States of America"
+   },
+   {
+    "name": "Martin Quinn",
+    "role": "",
+    "affiliation": "Lancaster University, United Kingdom"
+   },
+   {
+    "name": "Saeed Pahlevan Sharif",
+    "role": "",
+    "affiliation": "Taylor's University, Malaysia"
+   },
+   {
+    "name": "Binh Tran-Nam",
+    "role": "",
+    "affiliation": "University of New South Wales, Australia"
+   }
+  ]
+ },
+ {
+  "name": "Organizing Team",
+  "members": [
+   {
+    "name": "Su Dinh Thanh",
+    "role": "ACBES Chairman",
+    "affiliation": "Journal of Asian Business and Economic Studies, University of Economics Ho Chi Minh City, Vietnam."
+   },
+   {
+    "name": "Nguyen Trong Hoai",
+    "role": "ACBES Co Chairman",
+    "affiliation": "Journal of Asian Business and Economic Studies, University of Economics Ho Chi Minh City, Vietnam."
+   },
+   {
+    "name": "Huynh Luu Duc Toan",
+    "role": "ACBES Chairman Secretary",
+    "affiliation": "Journal of Asian Business and Economic Studies, University of Economics Ho Chi Minh City, Vietnam."
+   },
+   {
+    "name": "Ho Hoang Anh",
+    "role": "ACBES Co Chairman Secretary",
+    "affiliation": "Journal of Asian Business and Economic Studies, University of Economics Ho Chi Minh City, Vietnam."
+   },
+   {
+    "name": "Nguyen Quang Binh",
+    "role": "ACBES Secretary",
+    "affiliation": "Journal of Asian Business and Economic Studies, University of Economics Ho Chi Minh City, Vietnam."
+   },
+   {
+    "name": "Tran Le Phuc Thinh",
+    "role": "Organizing Team",
+    "affiliation": "Journal of Asian Business and Economic Studies, University of Economics Ho Chi Minh City, Vietnam."
+   },
+   {
+    "name": "Nguyen Thi Hong Cam",
+    "role": "Organizing Team",
+    "affiliation": "Journal of Asian Business and Economic Studies, University of Economics Ho Chi Minh City, Vietnam."
+   },
+   {
+    "name": "Tran Le Thuy Duyen",
+    "role": "Organizing Team",
+    "affiliation": "Journal of Asian Business and Economic Studies, University of Economics Ho Chi Minh City, Vietnam."
+   },
+   {
+    "name": "Nguyen Luong Tam",
+    "role": "Organizing Team",
+    "affiliation": "Journal of Asian Business and Economic Studies, University of Economics Ho Chi Minh City, Vietnam."
+   },
+   {
+    "name": "Ngo Minh Hieu",
+    "role": "Organizing Team",
+    "affiliation": "Journal of Asian Business and Economic Studies, University of Economics Ho Chi Minh City, Vietnam."
+   }
+  ]
+ },
+ {
+  "name": "Local Committee",
+  "members": [
+   {
+    "name": "Bui Quang Hung",
+    "role": "",
+    "affiliation": "University of Economics Ho Chi Minh City, Vietnam"
+   },
+   {
+    "name": "Nguyen Khac Quoc Bao",
+    "role": "",
+    "affiliation": "University of Economics Ho Chi Minh City, Vietnam"
+   },
+   {
+    "name": "Nguyen Dong Phong",
+    "role": "",
+    "affiliation": "University of Economics Ho Chi Minh City, Vietnam"
+   },
+   {
+    "name": "Su Dinh Thanh",
+    "role": "",
+    "affiliation": "University of Economics Ho Chi Minh City, Vietnam"
+   },
+   {
+    "name": "Nguyen Trong Hoai",
+    "role": "",
+    "affiliation": "University of Economics Ho Chi Minh City, Vietnam"
+   },
+   {
+    "name": "Dinh Cong Khai",
+    "role": "",
+    "affiliation": "University of Economics Ho Chi Minh City, Vietnam"
+   },
+   {
+    "name": "Pham Khanh Nam",
+    "role": "",
+    "affiliation": "University of Economics Ho Chi Minh City, Vietnam"
+   },
+   {
+    "name": "Nguyen Phong Nguyen",
+    "role": "",
+    "affiliation": "University of Economics Ho Chi Minh City, Vietnam"
+   },
+   {
+    "name": "Ho Viet Tien",
+    "role": "",
+    "affiliation": "University of Economics Ho Chi Minh City, Vietnam"
+   },
+   {
+    "name": "Tran Mai Dong",
+    "role": "",
+    "affiliation": "University of Economics Ho Chi Minh City, Vietnam"
+   },
+   {
+    "name": "Tran Ha Minh Quan",
+    "role": "",
+    "affiliation": "University of Economics Ho Chi Minh City, Vietnam"
+   },
+   {
+    "name": "Le Nhat Hanh",
+    "role": "",
+    "affiliation": "University of Economics Ho Chi Minh City, Vietnam"
+   },
+   {
+    "name": "Truong Dang Thuy",
+    "role": "",
+    "affiliation": "University of Economics Ho Chi Minh City, Vietnam"
+   },
+   {
+    "name": "Nguyen Viet Bang",
+    "role": "",
+    "affiliation": "University of Economics Ho Chi Minh City, Vietnam"
+   },
+   {
+    "name": "Do Thi Hai Ninh",
+    "role": "",
+    "affiliation": "University of Economics Ho Chi Minh City, Vietnam"
+   },
+   {
+    "name": "Ho Hoang Anh",
+    "role": "",
+    "affiliation": "University of Economics Ho Chi Minh City, Vietnam"
+   },
+   {
+    "name": "Huynh Luu Duc Toan",
+    "role": "",
+    "affiliation": "University of Economics Ho Chi Minh City, Vietnam"
+   },
+   {
+    "name": "Thi Tuyet Mai Nguyen",
+    "role": "",
+    "affiliation": "National Economics University, Vietnam"
+   },
+   {
+    "name": "Ho Huy Tuu",
+    "role": "",
+    "affiliation": "Nha Trang University, Vietnam"
+   },
+   {
+    "name": "Nguyen Huu Tin",
+    "role": "",
+    "affiliation": "International University - Vietnam National University, Ho Chi Minh City, Vietnam"
+   }
+  ]
+ }
+]

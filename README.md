@@ -1,0 +1,75 @@
+# Website ACBES 2027
+
+Website của The 9th Asia Conference on Business and Economic Studies, viết bằng PHP và MySQL. Không cần framework, không cần build. Thư viện đã nằm sẵn trong `vendor/`, nên không phải chạy Composer.
+
+## Yêu cầu
+
+- PHP 8.1 trở lên, có `pdo_mysql`, `mbstring`, `openssl`, `gd`, `fileinfo`, `dom`
+- MySQL 5.7 trở lên (đã kiểm thử trên 8.0)
+- Apache có `mod_rewrite`, hoặc Nginx
+
+## Chạy trên máy cá nhân
+
+```bash
+git clone https://github.com/thinhtlp-toanvui/acbes.git
+cd acbes
+mysql -u root -p -e "CREATE DATABASE acbes CHARACTER SET utf8mb4"
+php -S localhost:8000 -t public public/router.php
+```
+
+Mở http://localhost:8000. Lần đầu, website hiện trang cài đặt: nhập thông tin MySQL và tạo tài khoản quản trị viên cao nhất. Trình cài đặt tạo bảng, nạp nội dung ban đầu và ghi `config/config.php`. Sau đó đăng nhập tại http://localhost:8000/admin.
+
+## Đưa lên hosting
+
+1. Tạo một cơ sở dữ liệu trống.
+2. Tải toàn bộ mã nguồn lên. Nên trỏ document root vào `public/`. Nếu hosting không cho đổi, tải vào `public_html`; tệp `.htaccess` ở gốc sẽ tự chuyển hướng.
+3. Cho phép ghi vào `public/uploads`, `storage/cache`, `storage/logs`, và `config` trong lúc cài.
+4. Mở website ngay và hoàn tất cài đặt. Trước khi cài xong, bất kỳ ai mở địa chỉ này cũng thấy trang cài đặt.
+5. Đăng nhập, vào **Email SMTP** để cấu hình và gửi thử.
+
+Với Nginx, trỏ `root` vào `public/` và dùng:
+
+```nginx
+location / { try_files $uri /index.php$is_args$args; }
+location ~* ^/uploads/.*\.(php|phtml|phar|html?|svg)$ { deny all; }
+location = /index.php { include fastcgi_params; fastcgi_param SCRIPT_FILENAME $document_root/index.php; fastcgi_pass unix:/run/php/php-fpm.sock; }
+```
+
+## Chuyển sang máy khác
+
+Git chỉ giữ mã nguồn và nội dung ban đầu. Những gì đã sửa trong trang quản trị nằm ở ba nơi ngoài Git, cần chép riêng:
+
+- Cơ sở dữ liệu: `mysqldump -u root -p acbes > acbes.sql`, rồi nhập vào máy mới
+- Ảnh và tệp đã tải lên: `public/uploads/`
+- `config/config.php`: chứa mật khẩu MySQL và khóa giải mã mật khẩu SMTP. Không đưa tệp này lên Git.
+
+Nếu chưa sửa gì trong trang quản trị, chỉ cần clone rồi cài đặt lại.
+
+## Phân quyền
+
+| Vai trò có sẵn | Được làm |
+| --- | --- |
+| Quản trị viên cao nhất | Mọi thứ, kể cả sửa vai trò |
+| Quản trị viên | Mọi thứ trừ cấu hình email và sửa vai trò |
+| Biên tập viên | Nội dung website và thư viện tệp |
+| Thư ký | Thư liên hệ, mốc thời gian, các kỳ trước |
+
+Quản trị viên cao nhất có thể tạo vai trò mới và chọn từng quyền. Không ai cấp được quyền mà chính họ không có.
+
+## Cấu trúc
+
+| Thư mục | Nội dung |
+| --- | --- |
+| `public/` | Tệp công khai, `index.php` nhận mọi yêu cầu |
+| `app/Kernel.php` | Danh sách địa chỉ và quyền cần có |
+| `app/Controllers/` | Xử lý từng khu vực |
+| `app/Resources.php` | Khai báo các danh sách quản trị (diễn giả, mốc thời gian, ban tổ chức) |
+| `app/views/site/`, `app/views/admin/` | Giao diện website và quản trị |
+| `database/` | Cấu trúc bảng và nội dung ban đầu |
+| `storage/logs/php-error.log` | Lỗi khi website chạy |
+
+Màu và phông chữ khai báo ở đầu `public/assets/css/content.css`.
+
+## Thư viện
+
+PHPMailer (LGPL 2.1), HTML Purifier (LGPL 2.1), TinyMCE (GPL 2 trở lên), phông Bricolage Grotesque và Be Vietnam Pro (OFL).

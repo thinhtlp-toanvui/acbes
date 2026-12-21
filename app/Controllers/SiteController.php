@@ -1,0 +1,116 @@
+<?php
+
+namespace App\Controllers;
+
+use App\DB;
+use App\Html;
+use App\HttpError;
+use App\Mailer;
+use App\RateLimit;
+
+final class SiteController
+{
+    public static function nav(): array
+    {
+        return DB::all('SELECT slug, title, nav_label FROM pages WHERE is_published = 1 AND in_nav = 1 ORDER BY sort_order, id');
+    }
+
+    public function home(): string
+    {
+        $page = $this->find('home');
+        [$body] = Html::page($page['body']);
+        return view('site/home', [
+            'page' => $page,
+            'title' => $page['title'],
+            'body' => $body,
+            'speakers' => DB::all('SELECT * FROM speakers WHERE is_visible = 1 AND in_banner = 1 ORDER BY sort_order, id'),
+            'dates' => DB::all('SELECT * FROM important_dates WHERE is_visible = 1 ORDER BY date_start, id'),
+            'editions' => DB::all('SELECT * FROM editions WHERE is_visible = 1 ORDER BY sort_order, id'),
+        ], 'site/layout');
+    }
+
+    public function page(string $slug, array $form = [], array $errors = []): string
+    {
+        if ($slug === 'home') {
+            redirect('/');
+        }
+        $page = $this->find($slug);
+        [$body, $toc] = Html::page($page['body']);
+        $data = ['page' => $page, 'title' => $page['title'], 'body' => $body, 'toc' => $toc];
+        switch ($page['template']) {
+            case 'speakers':
+                $data['speakers'] = DB::all('SELECT * FROM speakers WHERE is_visible = 1 ORDER BY sort_order, id');
+                return view('site/speakers', $data, 'site/layout');
+            case 'committee':
+                $data['groups'] = DB::all('SELECT * FROM committee_groups WHERE is_visible = 1 ORDER BY sort_order, id');
+                foreach ($data['groups'] as &$group) {
+                    $group['members'] = DB::all('SELECT * FROM committee_members WHERE group_id = ? AND is_visible = 1 ORDER BY sort_order, id', [$group['id']]);
+                    $group['anchor'] = slugify($group['name']);
+                }
+                unset($group);
+                return view('site/committee', $data, 'site/layout');
+            case 'contact':
+                return view('site/contact', $data + ['form' => $form, 'errors' => $errors, 'sent' => isset($_GET['sent'])], 'site/layout');
+        }
+        return view('site/page', $data, 'site/layout');
+    }
+
+    public function contact(): string
+    {
+        $form = [];
+        foreach (['name' => 120, 'email' => 190, 'paper_id' => 60, 'subject' => 200, 'message' => 5000] as $field => $max) {
+            $form[$field] = mb_substr(input($field), 0, $max);
+        }
+        // Hidden field: people leave it empty, bots fill it in.
+        if (input('website') !== '') {
+            redirect('/contact?sent=1');
+        }
+        $errors = [];
+        if ($form['name'] === '' || preg_match('~://|[<>\r\n]|www\.~i', $form['name'])) {
+            $errors['name'] = 'Enter your name, without links.';
+        }
+        if (!filter_var($form['email'], FILTER_VALIDATE_EMAIL)) {
+            $errors['email'] = 'Enter an email address we can reply to, such as name@university.edu.';
+        }
+        if ($form['subject'] === '') {
+            $errors['subject'] = 'Enter a subject.';
+        }
+        if ($form['message'] === '') {
+            $errors['message'] = 'Write your message.';
+        }
+        if (!$errors && RateLimit::tooMany('contact:' . client_ip(), 5, 60)) {
+            $errors['message'] = 'You have sent several messages in the last hour. Try again later, or write to ' . setting('contact_email') . '.';
+        }
+        if ($errors) {
+            http_response_code(422);
+            return $this->page('contact', $form, $errors);
+        }
+        RateLimit::hit('contact:' . client_ip());
+
+        // Saved first, so a mail problem never loses a message.
+        $id = DB::insert('contact_messages', $form);
+        if (Mailer::enabled()) {
+            Mailer::template('contact_notify', explode(',', setting('mail_notify')), $form + ['link' => absolute_url("/admin/messages/$id")], $form['email']);
+            if (setting('mail_autoreply') === '1') {
+                Mailer::template('contact_autoreply', $form['email'], ['name' => $form['name']]);
+            }
+        }
+        redirect('/contact?sent=1');
+    }
+
+    public function sitemap(): string
+    {
+        header('Content-Type: application/xml; charset=utf-8');
+        $xml = '<?xml version="1.0" encoding="UTF-8"?>' . "\n" . '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">';
+        foreach (DB::all('SELECT slug, updated_at FROM pages WHERE is_published = 1 ORDER BY sort_order') as $page) {
+            $xml .= '<url><loc>' . e(absolute_url($page['slug'] === 'home' ? '/' : '/' . $page['slug'])) . '</loc><lastmod>'
+                . substr($page['updated_at'], 0, 10) . '</lastmod></url>';
+        }
+        return $xml . '</urlset>';
+    }
+
+    private function find(string $slug): array
+    {
+        return DB::one('SELECT * FROM pages WHERE slug = ? AND is_published = 1', [$slug]) ?? throw new HttpError(404);
+    }
+}

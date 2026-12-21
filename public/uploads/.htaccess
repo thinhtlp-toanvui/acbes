@@ -1,0 +1,8 @@
+# Không bao giờ thực thi mã trong thư mục tải lên.
+Options -Indexes -ExecCGI
+<FilesMatch "(?i)\.(php|phtml|phar|php\d|cgi|pl|py|sh|html?|svg)">
+    Require all denied
+</FilesMatch>
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+</IfModule>

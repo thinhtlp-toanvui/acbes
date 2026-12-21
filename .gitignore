@@ -1,0 +1,8 @@
+/config/config.php
+/public/uploads/*
+!/public/uploads/.htaccess
+/storage/cache/*
+!/storage/cache/.gitkeep
+/storage/logs/*
+!/storage/logs/.gitkeep
+.DS_Store

@@ -1,0 +1,9 @@
+# Dùng khi hosting không cho trỏ document root vào thư mục public/.
+# Mọi yêu cầu được chuyển vào public/, nên mã nguồn và cấu hình không bị lộ.
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>
+<IfModule !mod_rewrite.c>
+    Require all denied
+</IfModule>

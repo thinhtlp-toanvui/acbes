@@ -1,0 +1,34 @@
+/* Typography shared by the website and the admin editor, so the editor shows what visitors see. */
+:root {
+  --sea-deep: #00424a;
+  --sea: #005f69;
+  --lagoon: #dcedee;
+  --lagoon-line: #b4d3d5;
+  --sun: #cc4409;
+  --ink: #17282b;
+  --ink-soft: #4a5e61;
+  --display: 'Bricolage Grotesque', 'Segoe UI', sans-serif;
+  --text: 'Be Vietnam Pro', 'Segoe UI', sans-serif;
+}
+.prose { max-width: 70ch; color: var(--ink); font: 400 1.0625rem/1.7 var(--text); overflow-wrap: break-word; }
+.prose > :first-child { margin-top: 0; }
+.prose > :last-child { margin-bottom: 0; }
+.prose p, .prose ul, .prose ol, .prose .table-scroll, .prose blockquote { margin: 0 0 1.15em; }
+.prose h2, .prose h3, .prose h4 { font-family: var(--display); text-wrap: balance; }
+.prose h2 { margin: 2.2em 0 .55em; color: var(--sea-deep); font-size: 1.75rem; font-weight: 650; line-height: 1.2; letter-spacing: -.01em; }
+.prose h3 { margin: 1.7em 0 .3em; font-size: 1.2rem; font-weight: 650; line-height: 1.35; }
+.prose h2 + h3 { margin-top: 0; }
+.prose h4 { margin: 1.4em 0 .3em; font-size: 1.0625rem; font-weight: 650; }
+.prose a { color: var(--sea); text-decoration-thickness: 1px; text-underline-offset: .18em; }
+.prose a:hover { color: var(--sun); }
+.prose strong, .prose b { font-weight: 600; }
+.prose ul, .prose ol { padding-left: 1.3em; }
+.prose li { margin: .3em 0; }
+.prose li::marker { color: var(--sea); }
+.prose img { max-width: 100%; height: auto; }
+.prose iframe { display: block; width: 100%; max-width: 100%; min-height: 22rem; border: 0; }
+.prose blockquote { padding-left: 1.2em; border-left: 4px solid var(--lagoon-line); }
+.prose table { width: 100%; border-collapse: collapse; font-size: 1rem; font-variant-numeric: tabular-nums; }
+.prose th, .prose td { padding: .7em 1em .7em 0; border-bottom: 1px solid var(--lagoon-line); text-align: left; vertical-align: top; }
+.prose thead th { border-bottom: 2px solid var(--sea); font-weight: 600; }
+.prose td p, .prose th p { margin: 0; }
