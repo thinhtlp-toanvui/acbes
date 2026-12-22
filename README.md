@@ -91,6 +91,8 @@ Git chỉ giữ mã nguồn và nội dung ban đầu. Những gì đã sửa tr
 - Ảnh và tệp đã tải lên: `public/uploads/`
 - `config/config.php`: chứa mật khẩu MySQL và khóa giải mã mật khẩu SMTP. Không đưa tệp này lên Git.
 
+Chỉ muốn chuyển nội dung mà giữ tài khoản và cấu hình email ở máy đích: chép `public/uploads/` sang, rồi chạy `php hosting/content.php export noi-dung.json` ở máy nguồn và `php hosting/content.php import noi-dung.json` ở máy đích.
+
 Nếu chưa sửa gì trong trang quản trị, chỉ cần clone rồi cài đặt lại.
 
 ## Cập nhật phiên bản
