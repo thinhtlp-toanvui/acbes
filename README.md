@@ -5,7 +5,7 @@ Website của The 9th Asia Conference on Business and Economic Studies, viết b
 ## Yêu cầu
 
 - PHP 8.1 trở lên, có `pdo_mysql`, `mbstring`, `openssl`, `gd`, `fileinfo`, `dom`
-- MySQL 5.7 trở lên (đã kiểm thử trên 8.0)
+- MySQL 5.7 trở lên hoặc MariaDB (đã kiểm thử trên MySQL 8.0 và MariaDB 10.11)
 - Apache có `mod_rewrite`, hoặc Nginx
 
 ## Chạy trên máy cá nhân
@@ -18,6 +18,13 @@ php -S localhost:8000 -t public public/router.php
 ```
 
 Mở http://localhost:8000. Lần đầu, website hiện trang cài đặt: nhập thông tin MySQL và tạo tài khoản quản trị viên cao nhất. Trình cài đặt tạo bảng, nạp nội dung ban đầu và ghi `config/config.php`. Sau đó đăng nhập tại http://localhost:8000/admin.
+
+### Trên Windows
+
+1. Cài [XAMPP](https://www.apachefriends.org) bản PHP 8.2, giữ thư mục mặc định `C:\xampp`.
+2. Tải mã nguồn về và giải nén.
+3. Nhấp đúp `chay-thu-windows.bat`. Tệp này bật MySQL, tạo cơ sở dữ liệu `acbes` và mở trình duyệt.
+4. Ở trang cài đặt, nhập tên cơ sở dữ liệu `acbes`, tên đăng nhập `root`, để trống mật khẩu MySQL.
 
 ## Đưa lên hosting
 
