@@ -1,0 +1,56 @@
+# Đưa mã nguồn lên hosting mỗi khi nhánh mặc định trên GitHub có thay đổi.
+# Chỉ chạy khi biến HOSTING_DEPLOY là "on". Cách thiết lập nằm trong README.
+#
+# Công cụ chỉ thay và xoá những tệp do chính nó đã tải lên. Ảnh và PDF tải qua trang
+# quản trị, config/config.php và cơ sở dữ liệu trên hosting không bị đụng tới.
+# Không bật "dangerous-clean-slate": tuỳ chọn đó xoá sạch thư mục trên hosting.
+name: Deploy
+
+on:
+  push:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Chỉ chạy thử, không thay đổi gì trên hosting
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: vars.HOSTING_DEPLOY == 'on' && github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Check PHP syntax
+        run: find app public database config -name '*.php' -print0 | xargs -0 -n1 php -l > /dev/null
+
+      - name: Upload changed files
+        uses: SamKirkland/FTP-Deploy-Action@110f9186c050f71550953127052e77650219c287 # v4.4.0
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          server-dir: ${{ vars.FTP_DIR || './' }}
+          protocol: ftps
+          security: strict
+          dry-run: ${{ inputs.dry_run || false }}
+          log-level: minimal
+          exclude: |
+            .git/**
+            .github/**
+            **/.gitignore
+            .gitattributes
+            *.bat
+            README.md
+            config/config.php

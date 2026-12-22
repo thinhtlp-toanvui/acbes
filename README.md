@@ -42,6 +42,21 @@ location ~* ^/uploads/.*\.(php|phtml|phar|html?|svg)$ { deny all; }
 location = /index.php { include fastcgi_params; fastcgi_param SCRIPT_FILENAME $document_root/index.php; fastcgi_pass unix:/run/php/php-fpm.sock; }
 ```
 
+## Tự đồng bộ lên hosting
+
+Mỗi lần nhánh mặc định trên GitHub có thay đổi, `.github/workflows/deploy.yml` kiểm tra cú pháp PHP rồi tải các tệp đã đổi lên hosting qua FTPS. Lần đầu tải toàn bộ, các lần sau chỉ tải phần khác biệt.
+
+Thiết lập một lần, trong **Settings → Secrets and variables → Actions** của kho mã trên GitHub:
+
+1. Thẻ **Secrets**, tạo ba mục: `FTP_SERVER` (tên máy chủ, không có `ftp://`), `FTP_USERNAME`, `FTP_PASSWORD`. Nên tạo một tài khoản FTP riêng, chỉ vào được thư mục của website.
+2. Thẻ **Variables**, tạo `HOSTING_DEPLOY` với giá trị `on`. Nếu tài khoản FTP không mở thẳng vào thư mục website, tạo thêm `FTP_DIR`, ví dụ `public_html/` (có dấu `/` ở cuối).
+3. Mở thẻ **Actions → Deploy → Run workflow**, giữ ô chạy thử. Nếu kết quả đúng thì chạy lại và bỏ ô này.
+4. Nếu là website mới, mở địa chỉ ngay để hoàn tất cài đặt như mục trên.
+
+Những thứ không được đồng bộ, nên cũng không bị ghi đè: ảnh và tệp tải lên qua trang quản trị, `config/config.php`, cơ sở dữ liệu. Vì vậy khi website đã chạy trên hosting, hãy sửa nội dung ở trang quản trị của hosting; nội dung sửa trên máy cá nhân không tự chuyển lên. Mã nguồn thì ngược lại: chỉ sửa ở máy cá nhân rồi đẩy lên GitHub, vì tệp sửa thẳng trên hosting sẽ bị ghi đè khi tệp đó thay đổi trên GitHub.
+
+Muốn tạm dừng, đổi `HOSTING_DEPLOY` thành `off`.
+
 ## Chuyển sang máy khác
 
 Git chỉ giữ mã nguồn và nội dung ban đầu. Những gì đã sửa trong trang quản trị nằm ở ba nơi ngoài Git, cần chép riêng:
