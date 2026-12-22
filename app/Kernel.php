@@ -103,6 +103,7 @@ final class Kernel
                 (new Installer())->handle();
                 return;
             }
+            Migrator::run();
             self::session($path);
             echo self::dispatch($path);
         } catch (HttpError $error) {

@@ -84,6 +84,11 @@ final class ResourceController
         if ($errors) {
             http_response_code(422);
         }
+        foreach ($resource['fields'] as $name => $field) {
+            if ($field['type'] === 'gallery') {
+                $row[$name] = $row['id'] ? DB::all("SELECT * FROM `{$field['table']}` WHERE `{$field['parent']}` = ? ORDER BY sort_order, id", [$row['id']]) : [];
+            }
+        }
         return view('admin/list-form', [
             'title' => ($row['id'] ? 'Sửa ' : 'Thêm ') . $resource['one'],
             'resource' => $resource, 'row' => $row, 'errors' => $errors,
@@ -101,7 +106,8 @@ final class ResourceController
         if (!empty($resource['sortable'])) {
             $data['sort_order'] = 10 + (int) DB::value("SELECT MAX(sort_order) FROM `{$resource['table']}`");
         }
-        DB::insert($resource['table'], $data);
+        $id = DB::insert($resource['table'], $data);
+        $this->saveGalleries($resource, $id);
         return $this->done($resource, 'Thêm', $data);
     }
 
@@ -114,6 +120,7 @@ final class ResourceController
             return $this->form($resource, $data + $row, $errors);
         }
         DB::update($resource['table'], $id, $data);
+        $this->saveGalleries($resource, $id);
         return $this->done($resource, 'Sửa', $data + $row);
     }
 
@@ -123,6 +130,40 @@ final class ResourceController
         $row = $this->find($resource, $id);
         DB::delete($resource['table'], $id);
         $this->done($resource, 'Xóa', $row);
+    }
+
+    /** Captions, order and removals of existing photos, then any newly chosen files. */
+    private function saveGalleries(array $resource, int $id): void
+    {
+        foreach ($resource['fields'] as $name => $field) {
+            if ($field['type'] !== 'gallery') {
+                continue;
+            }
+            ['table' => $table, 'parent' => $parent] = $field;
+            $posted = (array) ($_POST[$name] ?? []);
+            foreach (DB::all("SELECT id FROM `$table` WHERE `$parent` = ?", [$id]) as ['id' => $photoId]) {
+                $photo = $posted[$photoId] ?? null;
+                if (!is_array($photo)) {
+                    continue;
+                }
+                if (isset($photo['delete'])) {
+                    DB::delete($table, (int) $photoId);
+                } else {
+                    DB::update($table, (int) $photoId, [
+                        'caption' => mb_substr(trim((string) ($photo['caption'] ?? '')), 0, 255),
+                        'sort_order' => (int) ($photo['sort_order'] ?? 0),
+                    ]);
+                }
+            }
+            $order = (int) DB::value("SELECT MAX(sort_order) FROM `$table` WHERE `$parent` = ?", [$id]);
+            foreach (Upload::each("{$name}_new") as $file) {
+                try {
+                    DB::insert($table, [$parent => $id, 'path' => Upload::store($file), 'sort_order' => $order += 1]);
+                } catch (RuntimeException $error) {
+                    flash("{$file['name']}: {$error->getMessage()}", 'error');
+                }
+            }
+        }
     }
 
     private function done(array $resource, string $verb, array $row): never
@@ -159,6 +200,9 @@ final class ResourceController
     {
         $data = $errors = [];
         foreach ($resource['fields'] as $name => $field) {
+            if ($field['type'] === 'gallery') {
+                continue;
+            }
             $value = input($name);
             switch ($field['type']) {
                 case 'bool':
@@ -181,10 +225,11 @@ final class ResourceController
                     $value = $value === '' ? null : $value;
                     break;
                 case 'image':
+                case 'file':
                     $value = $row[$name] ?? '';
                     try {
                         if (!empty($_FILES[$name]['name'])) {
-                            $value = Upload::store($_FILES[$name]);
+                            $value = Upload::store($_FILES[$name], $field['type'] === 'image');
                         } elseif (isset($_POST["{$name}_remove"])) {
                             $value = '';
                         }

@@ -98,6 +98,7 @@ final class Installer
                 'password_hash' => password_hash($adminPass, PASSWORD_DEFAULT),
             ]);
             $pdo->commit();
+            Migrator::run();
         } catch (Throwable $exception) {
             // The database was empty when we started, so everything in it is ours.
             if ($pdo->inTransaction()) {

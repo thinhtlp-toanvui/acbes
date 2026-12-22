@@ -1,5 +1,13 @@
 Options -Indexes
 DirectoryIndex index.php
+<Files ".user.ini">
+    Require all denied
+</Files>
+# Đủ chỗ để tải nhiều ảnh một lần. Hosting dùng PHP-FPM đọc các giá trị này từ .user.ini.
+<IfModule php_module>
+    php_value upload_max_filesize 12M
+    php_value post_max_size 100M
+</IfModule>
 <IfModule mod_rewrite.c>
     RewriteEngine On
     RewriteCond %{REQUEST_FILENAME} -f

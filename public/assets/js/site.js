@@ -43,3 +43,34 @@ if (lineup) {
     start();
   }
 }
+
+// Photos of previous conferences open in place. Without this script they are plain links to the image.
+const lightbox = document.querySelector('.lightbox');
+if (lightbox) {
+  let photos = [];
+  let index = 0;
+  const show = (next) => {
+    index = (next + photos.length) % photos.length;
+    const image = lightbox.querySelector('img');
+    image.src = photos[index].href;
+    image.alt = photos[index].querySelector('img').alt;
+    lightbox.querySelector('p').textContent = photos[index].dataset.caption;
+  };
+  document.querySelectorAll('[data-gallery]').forEach((gallery) => gallery.addEventListener('click', (event) => {
+    const link = event.target.closest('a');
+    if (!link || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    event.preventDefault();
+    photos = [...gallery.querySelectorAll('a')];
+    lightbox.querySelectorAll('[data-step]').forEach((button) => { button.hidden = photos.length < 2; });
+    show(photos.indexOf(link));
+    lightbox.showModal();
+  }));
+  lightbox.addEventListener('click', (event) => {
+    if (event.target === lightbox || 'close' in event.target.dataset) lightbox.close();
+    else if (event.target.dataset.step) show(index + Number(event.target.dataset.step));
+  });
+  lightbox.addEventListener('keydown', (event) => {
+    if (photos.length > 1 && event.key === 'ArrowLeft') show(index - 1);
+    if (photos.length > 1 && event.key === 'ArrowRight') show(index + 1);
+  });
+}

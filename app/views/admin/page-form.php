@@ -3,6 +3,7 @@ $notes = [
     'home' => 'Đây là phần giới thiệu ở giữa trang chủ. Banner sửa trong Cài đặt website và Diễn giả; các mốc và bảng thống kê có mục riêng.',
     'speakers' => 'Danh sách diễn giả tự lấy từ mục Diễn giả. Nội dung dưới đây hiện phía trên danh sách.',
     'committee' => 'Danh sách thành viên tự lấy từ mục Ban tổ chức. Nội dung dưới đây hiện phía trên danh sách.',
+    'editions' => 'Các kỳ hội thảo tự lấy từ mục Các kỳ trước. Nội dung dưới đây hiện phía trên danh sách.',
     'contact' => 'Biểu mẫu liên hệ luôn hiện cạnh nội dung này.',
 ];
 $isHome = $page['slug'] === 'home' && $page['id'];

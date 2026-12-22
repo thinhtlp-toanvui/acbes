@@ -10,6 +10,26 @@ final class Upload
     private const MAX_BYTES = 10 * 1024 * 1024;
     private const MAX_SIDE = 2400;
 
+    /** Largest file the server and this class both accept, in MB, for help texts. */
+    public static function limit(): int
+    {
+        $bytes = static fn(string $v): float => (float) $v * (['k' => 1024, 'm' => 1048576, 'g' => 1073741824][strtolower(substr(trim($v), -1))] ?? 1);
+        $limits = array_filter([self::MAX_BYTES, $bytes((string) ini_get('upload_max_filesize')), $bytes((string) ini_get('post_max_size'))]);
+        return max(1, (int) floor(min($limits) / 1048576));
+    }
+
+    /** Turns PHP's column-wise array for a multiple file input into one entry per chosen file. */
+    public static function each(string $input): array
+    {
+        $files = [];
+        foreach ((array) ($_FILES[$input]['name'] ?? []) as $i => $name) {
+            if ($name !== '') {
+                $files[] = ['name' => $name] + array_map(static fn($column) => ((array) $column)[$i] ?? null, $_FILES[$input]);
+            }
+        }
+        return $files;
+    }
+
     /** Stores one uploaded file and returns its path relative to public/. */
     public static function store(array $file, bool $imagesOnly = true): string
     {
@@ -18,7 +38,7 @@ final class Upload
             throw new RuntimeException('Mỗi lần chỉ tải lên một tệp.');
         }
         if ($error === UPLOAD_ERR_INI_SIZE || $error === UPLOAD_ERR_FORM_SIZE || ($file['size'] ?? 0) > self::MAX_BYTES) {
-            throw new RuntimeException('Tệp quá lớn. Hãy chọn tệp dưới 10 MB (hosting cũng có thể đặt giới hạn thấp hơn).');
+            throw new RuntimeException('Tệp quá lớn. Máy chủ này nhận tệp tối đa ' . self::limit() . ' MB.');
         }
         if ($error !== UPLOAD_ERR_OK || !is_uploaded_file($file['tmp_name'])) {
             throw new RuntimeException('Không tải được tệp lên. Hãy thử lại.');

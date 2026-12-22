@@ -36,7 +36,7 @@ echo.
 echo Giu cua so nay mo khi dang xem website. Nhan Ctrl+C de tat.
 echo.
 start "" http://localhost:8000
-"%XAMPP%\php\php.exe" -d extension=gd -S localhost:8000 -t public public/router.php
+"%XAMPP%\php\php.exe" -d extension=gd -d upload_max_filesize=12M -d post_max_size=100M -S localhost:8000 -t public public/router.php
 pause
 exit /b
 

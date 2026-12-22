@@ -127,8 +127,9 @@ final class AdminController
         $file = DB::one('SELECT * FROM media WHERE id = ?', [$id]) ?? throw new HttpError(404);
         $like = '%' . addcslashes($file['path'], '%_\\') . '%';
         $used = DB::value(
-            'SELECT (SELECT COUNT(*) FROM pages WHERE body LIKE ?) + (SELECT COUNT(*) FROM speakers WHERE photo = ? OR bio LIKE ?) + (SELECT COUNT(*) FROM settings WHERE value = ?)',
-            [$like, $file['path'], $like, $file['path']]
+            'SELECT (SELECT COUNT(*) FROM pages WHERE body LIKE ?) + (SELECT COUNT(*) FROM speakers WHERE photo = ? OR bio LIKE ?) + (SELECT COUNT(*) FROM settings WHERE value = ?)
+            + (SELECT COUNT(*) FROM editions WHERE program_file = ? OR program LIKE ?) + (SELECT COUNT(*) FROM edition_photos WHERE path = ?)',
+            [$like, $file['path'], $like, $file['path'], $file['path'], $like, $file['path']]
         );
         if ($used) {
             flash('Tệp này đang được dùng trên website nên chưa thể xóa. Hãy gỡ tệp khỏi trang trước.', 'error');
@@ -144,7 +145,7 @@ final class AdminController
     /** Images pasted or picked inside the rich-text editor. */
     public function editorUpload(): string
     {
-        if (!can('media') && !can('pages.edit') && !can('speakers')) {
+        if (!can('media') && !can('pages.edit') && !can('speakers') && !can('schedule')) {
             throw new HttpError(403);
         }
         header('Content-Type: application/json');

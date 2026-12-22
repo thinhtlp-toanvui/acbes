@@ -14,7 +14,7 @@ Website của The 9th Asia Conference on Business and Economic Studies, viết b
 git clone https://github.com/thinhtlp-toanvui/acbes.git
 cd acbes
 mysql -u root -p -e "CREATE DATABASE acbes CHARACTER SET utf8mb4"
-php -S localhost:8000 -t public public/router.php
+php -d upload_max_filesize=12M -d post_max_size=100M -S localhost:8000 -t public public/router.php
 ```
 
 Mở http://localhost:8000. Lần đầu, website hiện trang cài đặt: nhập thông tin MySQL và tạo tài khoản quản trị viên cao nhất. Trình cài đặt tạo bảng, nạp nội dung ban đầu và ghi `config/config.php`. Sau đó đăng nhập tại http://localhost:8000/admin.
@@ -51,6 +51,10 @@ Git chỉ giữ mã nguồn và nội dung ban đầu. Những gì đã sửa tr
 - `config/config.php`: chứa mật khẩu MySQL và khóa giải mã mật khẩu SMTP. Không đưa tệp này lên Git.
 
 Nếu chưa sửa gì trong trang quản trị, chỉ cần clone rồi cài đặt lại.
+
+## Cập nhật phiên bản
+
+Chép mã nguồn mới đè lên (hoặc `git pull`). Lần mở website đầu tiên sau đó, `app/Migrator.php` tự nâng cấp cơ sở dữ liệu và giữ nguyên nội dung đã sửa. Nên sao lưu cơ sở dữ liệu trước.
 
 ## Phân quyền
 

@@ -25,6 +25,7 @@ final class SiteController
             'body' => $body,
             'speakers' => DB::all('SELECT * FROM speakers WHERE is_visible = 1 AND in_banner = 1 ORDER BY sort_order, id'),
             'dates' => DB::all('SELECT * FROM important_dates WHERE is_visible = 1 ORDER BY date_start, id'),
+            'editionsPage' => DB::value("SELECT slug FROM pages WHERE template = 'editions' AND is_published = 1"),
             'editions' => DB::all('SELECT * FROM editions WHERE is_visible = 1 ORDER BY sort_order, id'),
         ], 'site/layout');
     }
@@ -49,6 +50,16 @@ final class SiteController
                 }
                 unset($group);
                 return view('site/committee', $data, 'site/layout');
+            case 'editions':
+                $data['editions'] = DB::all('SELECT * FROM editions WHERE is_visible = 1 ORDER BY sort_order DESC, id DESC');
+                foreach ($data['editions'] as &$edition) {
+                    $edition['photos'] = DB::all('SELECT * FROM edition_photos WHERE edition_id = ? ORDER BY sort_order, id', [$edition['id']]);
+                    $edition['anchor'] = slugify($edition['name']) ?: 'edition-' . $edition['id'];
+                    // Headings inside a program are not part of the page outline; tables still need to scroll.
+                    [$edition['program']] = Html::page((string) $edition['program']);
+                }
+                unset($edition);
+                return view('site/editions', $data, 'site/layout');
             case 'contact':
                 return view('site/contact', $data + ['form' => $form, 'errors' => $errors, 'sent' => isset($_GET['sent'])], 'site/layout');
         }
