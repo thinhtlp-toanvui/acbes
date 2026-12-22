@@ -8,7 +8,7 @@ namespace App;
  */
 final class Migrator
 {
-    private const LATEST = 2;
+    private const LATEST = 3;
 
     public static function run(): void
     {
@@ -82,5 +82,11 @@ final class Migrator
                 DB::run("UPDATE pages SET nav_group = ?, updated_at = updated_at WHERE slug = ? AND nav_group = ''", [$group, $slug]);
             }
         }
+    }
+
+    /** Google Analytics property of acbes.ueh.edu.vn. */
+    private static function step3(): void
+    {
+        DB::run("INSERT IGNORE INTO settings (name, value) VALUES ('ga_measurement_id', 'G-DDBEBH7NHX')");
     }
 }

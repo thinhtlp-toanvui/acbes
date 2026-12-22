@@ -7,7 +7,7 @@
  *   php hosting/content.php import noi-dung.json
  *
  * Gồm: trang, diễn giả, mốc thời gian, các kỳ trước, ban tổ chức, danh sách tệp và cài đặt chung.
- * Không gồm: tài khoản, vai trò, cấu hình và mẫu email, thư liên hệ, nhật ký.
+ * Không gồm: tài khoản, vai trò, cấu hình và mẫu email, mã Google Analytics, thư liên hệ, nhật ký.
  * Lệnh import THAY toàn bộ các phần trên; nội dung cũ được ghi ra storage/ để nhập lại nếu cần.
  * Tệp ảnh và PDF trong public/uploads phải chép sang trước khi import.
  */
@@ -29,7 +29,7 @@ const TABLES = [
 ];
 // Accounts differ between the two machines, so links to them are dropped.
 const USER_COLUMNS = ['updated_by', 'user_id', 'uploaded_by'];
-const SETTINGS = "name NOT LIKE 'smtp\\_%' AND name NOT LIKE 'mail\\_%' AND name <> 'schema_version'";
+const SETTINGS = "name NOT LIKE 'smtp\\_%' AND name NOT LIKE 'mail\\_%' AND name NOT IN ('schema_version', 'ga_measurement_id')";
 
 function fail(string $message): never
 {

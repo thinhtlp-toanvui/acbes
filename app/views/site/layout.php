@@ -1,12 +1,18 @@
 <?php
 /** @var string $content @var string $title @var ?array $page */
 use App\Controllers\SiteController;
+use App\Kernel;
 
 $path ??= null;
 $isHome = ($page['slug'] ?? '') === 'home';
 $description = $description ?? ($page['meta_description'] ?? '') ?: (($page['lead_text'] ?? '') ?: setting('meta_description'));
 $pageTitle = $isHome ? setting('site_name') . ': ' . setting('conference_title') : $title . ' | ' . setting('site_name');
 $canonical = $page ? absolute_url($path ?? ($isHome ? '/' : '/' . $page['slug'])) : null;
+// Copies on a local machine run over plain HTTP, so their visits never reach the real statistics.
+$analytics = Kernel::isHttps() ? setting('ga_measurement_id') : '';
+if ($analytics) {
+    Kernel::contentPolicy(analytics: true);
+}
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -28,6 +34,10 @@ $canonical = $page ? absolute_url($path ?? ($isHome ? '/' : '/' . $page['slug'])
 <link rel="stylesheet" href="<?= e(asset('assets/css/content.css')) ?>">
 <link rel="stylesheet" href="<?= e(asset('assets/css/site.css')) ?>">
 <script src="<?= e(asset('assets/js/site.js')) ?>" defer></script>
+<?php if ($analytics): ?>
+<script src="<?= e(asset('assets/js/analytics.js')) ?>" data-id="<?= e($analytics) ?>" defer></script>
+<script src="https://www.googletagmanager.com/gtag/js?id=<?= e($analytics) ?>" async></script>
+<?php endif ?>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>

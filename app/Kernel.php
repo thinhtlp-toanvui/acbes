@@ -139,7 +139,15 @@ final class Kernel
         header('X-Content-Type-Options: nosniff');
         header('X-Frame-Options: SAMEORIGIN');
         header('Referrer-Policy: strict-origin-when-cross-origin');
-        header("Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self'; connect-src 'self'; frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://player.vimeo.com https://www.google.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'");
+        self::contentPolicy();
+    }
+
+    /** Google's hosts are allowed only on public pages, and only while Google Analytics is on. */
+    public static function contentPolicy(bool $analytics = false): void
+    {
+        $script = $analytics ? ' https://www.googletagmanager.com' : '';
+        $connect = $analytics ? ' https://www.googletagmanager.com https://*.google-analytics.com https://*.google.com' : '';
+        header("Content-Security-Policy: default-src 'self'; script-src 'self'{$script}; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self'; connect-src 'self'{$connect}; frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://player.vimeo.com https://www.google.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'");
     }
 
     private static function path(): string

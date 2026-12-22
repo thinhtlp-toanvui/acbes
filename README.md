@@ -83,6 +83,10 @@ Những thứ không được đồng bộ, nên cũng không bị ghi đè: ả
 
 Muốn tạm dừng, đổi `HOSTING_DEPLOY` thành `off`.
 
+## Google Analytics
+
+Vào **Cài đặt website**, mục **Thống kê truy cập**, để đổi hoặc xóa mã đo lường (dạng `G-XXXXXXXXXX`). Mã chỉ chạy trên các trang công khai mở qua `https`, nên bản chạy thử trên máy cá nhân và trang quản trị không bị tính vào số liệu.
+
 ## Chuyển sang máy khác
 
 Git chỉ giữ mã nguồn và nội dung ban đầu. Những gì đã sửa trong trang quản trị nằm ở ba nơi ngoài Git, cần chép riêng:

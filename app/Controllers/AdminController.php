@@ -44,6 +44,9 @@ final class AdminController
             'footer_text' => ['Chữ ở chân trang', 'textarea', ''],
             'meta_description' => ['Mô tả cho Google và mạng xã hội', 'textarea', 'Khoảng 150 ký tự.'],
         ],
+        'Thống kê truy cập' => [
+            'ga_measurement_id' => ['Mã đo lường Google Analytics', 'measurement', 'Dạng G-XXXXXXXXXX. Trong Google Analytics, mở Quản trị, Luồng dữ liệu rồi chọn website để xem mã. Để trống để tắt. Chỉ đếm lượt xem trên địa chỉ https, không đếm trang quản trị.'],
+        ],
     ];
 
     public function dashboard(): string
@@ -84,6 +87,11 @@ final class AdminController
                     $errors[$name] = 'Địa chỉ cần bắt đầu bằng https://.';
                 } elseif ($type === 'email' && !filter_var($value, FILTER_VALIDATE_EMAIL)) {
                     $errors[$name] = 'Hãy nhập địa chỉ email hợp lệ.';
+                } elseif ($type === 'measurement' && $value !== '') {
+                    $value = strtoupper($value);
+                    if (!preg_match('/^G-[A-Z0-9]{4,20}$/D', $value)) {
+                        $errors[$name] = 'Mã đo lường bắt đầu bằng G-, ví dụ G-AB12CD34EF.';
+                    }
                 }
                 $values[$name] = $value;
             }
