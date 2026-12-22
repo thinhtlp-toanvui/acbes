@@ -91,7 +91,7 @@ $speakers = [
     [
         'name' => 'Esther Duflo', 'position' => 'Lemann Foundation Professor',
         'affiliation' => 'University of Zurich, Switzerland', 'highlight' => '2019 Nobel Prize in Economic Sciences',
-        'photo' => '', 'photo_focus' => 'center',
+        'photo' => 'assets/img/speaker-esther-duflo.jpg', 'photo_focus' => 'center',
         'bio' => '<p>Esther Duflo will attend ACBES together with her husband, Abhijit Banerjee, and is a keynote speaker alongside him. Her research on development economics and poverty alleviation, much of it carried out with Banerjee, uses field experiments to evaluate which policies help people living in poverty.</p>',
     ],
     [
