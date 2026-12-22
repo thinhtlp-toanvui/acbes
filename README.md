@@ -44,14 +44,34 @@ location = /index.php { include fastcgi_params; fastcgi_param SCRIPT_FILENAME $d
 
 ## Tự đồng bộ lên hosting
 
-Mỗi lần nhánh mặc định trên GitHub có thay đổi, `.github/workflows/deploy.yml` kiểm tra cú pháp PHP rồi tải các tệp đã đổi lên hosting qua FTPS. Lần đầu tải toàn bộ, các lần sau chỉ tải phần khác biệt.
+Mỗi lần nhánh mặc định trên GitHub có thay đổi, `.github/workflows/deploy.yml` kiểm tra cú pháp PHP rồi tải các tệp đã đổi lên hosting qua SSH. Lần đầu tải toàn bộ, các lần sau chỉ tải phần khác biệt.
 
-Thiết lập một lần, trong **Settings → Secrets and variables → Actions** của kho mã trên GitHub:
+Thiết lập một lần:
 
-1. Thẻ **Secrets**, tạo ba mục: `FTP_SERVER` (tên máy chủ, không có `ftp://`), `FTP_USERNAME`, `FTP_PASSWORD`. Nên tạo một tài khoản FTP riêng, chỉ vào được thư mục của website.
-2. Thẻ **Variables**, tạo `HOSTING_DEPLOY` với giá trị `on`. Nếu tài khoản FTP không mở thẳng vào thư mục website, tạo thêm `FTP_DIR`, ví dụ `public_html/` (có dấu `/` ở cuối).
-3. Mở thẻ **Actions → Deploy → Run workflow**, giữ ô chạy thử. Nếu kết quả đúng thì chạy lại và bỏ ô này.
-4. Nếu là website mới, mở địa chỉ ngay để hoàn tất cài đặt như mục trên.
+1. Tạo khóa SSH riêng cho việc này. Trên Windows, mở PowerShell và thay `USER`, `HOST`, `22` bằng tên đăng nhập, máy chủ và cổng SSH của hosting. Khi được hỏi passphrase, nhấn Enter hai lần để trống.
+
+   ```powershell
+   ssh-keygen -t ed25519 -C acbes-deploy -f "$HOME\.ssh\acbes_deploy"
+   Get-Content "$HOME\.ssh\acbes_deploy.pub" | ssh -p 22 USER@HOST "mkdir -p ~/.ssh && chmod 700 ~/.ssh && tr -d '\r' >> ~/.ssh/authorized_keys && chmod 600 ~/.ssh/authorized_keys"
+   ssh -p 22 -i "$HOME\.ssh\acbes_deploy" USER@HOST pwd
+   ```
+
+   Lệnh cuối phải in ra thư mục gốc của tài khoản mà không hỏi mật khẩu.
+
+2. Trong **Settings → Secrets and variables → Actions** của kho mã trên GitHub, thẻ **Secrets**, tạo các mục:
+
+   | Tên | Giá trị |
+   | --- | --- |
+   | `SSH_HOST` | Tên máy chủ hoặc IP |
+   | `SSH_PORT` | Cổng SSH; bỏ qua nếu là 22 |
+   | `SSH_USER` | Tên đăng nhập SSH |
+   | `SSH_PATH` | Thư mục website, ví dụ `public_html` |
+   | `SSH_PRIVATE_KEY` | Chép bằng `Get-Content -Raw "$HOME\.ssh\acbes_deploy" \| Set-Clipboard` rồi dán |
+   | `SSH_KNOWN_HOSTS` | Chép bằng `ssh-keyscan -p 22 HOST \| Set-Clipboard` rồi dán |
+
+3. Thẻ **Variables**, tạo `HOSTING_DEPLOY` với giá trị `on`.
+4. Mở **Actions → Deploy → Run workflow**, giữ ô chạy thử. Nếu kết quả đúng thì chạy lại và bỏ ô này. Nếu thư mục đã có tệp trùng tên, quy trình dừng và liệt kê các tệp đó; chỉ chọn ô ghi đè khi các tệp đó không còn cần.
+5. Nếu là website mới, mở địa chỉ ngay để hoàn tất cài đặt như mục trên.
 
 Những thứ không được đồng bộ, nên cũng không bị ghi đè: ảnh và tệp tải lên qua trang quản trị, `config/config.php`, cơ sở dữ liệu. Vì vậy khi website đã chạy trên hosting, hãy sửa nội dung ở trang quản trị của hosting; nội dung sửa trên máy cá nhân không tự chuyển lên. Mã nguồn thì ngược lại: chỉ sửa ở máy cá nhân rồi đẩy lên GitHub, vì tệp sửa thẳng trên hosting sẽ bị ghi đè khi tệp đó thay đổi trên GitHub.
 
