@@ -48,38 +48,40 @@ document.addEventListener('pointerdown', (event) => {
 });
 wide.addEventListener('change', () => closeGroups());
 
-// Keynote banner: one panel open at a time. It advances by itself until the visitor takes over.
+// Keynote banner: one speaker at a time. It advances by itself until the visitor takes over.
 const lineup = document.querySelector('[data-lineup]');
 if (lineup) {
-  const panels = [...lineup.children];
-  const pause = document.querySelector('.lineup-pause');
+  const pace = 7000;
+  const banner = lineup.closest('.hero-speakers');
+  const slides = [...banner.querySelectorAll('.slide')];
+  const buttons = [...lineup.querySelectorAll('button')];
+  const pause = banner.querySelector('.lineup-pause');
   let current = 0;
   let timer = null;
 
   const open = (index) => {
     current = index;
-    panels.forEach((panel, i) => {
-      panel.classList.toggle('is-open', i === index);
-      panel.querySelector('button').setAttribute('aria-expanded', i === index);
-    });
+    slides.forEach((slide, i) => slide.classList.toggle('is-open', i === index));
+    buttons.forEach((button, i) => (i === index ? button.setAttribute('aria-current', 'true') : button.removeAttribute('aria-current')));
   };
   const stop = () => {
     clearInterval(timer);
     timer = null;
+    lineup.classList.remove('is-playing');
     pause.textContent = 'Play';
   };
   const start = () => {
-    timer = setInterval(() => open((current + 1) % panels.length), 6000);
+    timer = setInterval(() => open((current + 1) % slides.length), pace);
+    lineup.classList.add('is-playing');
     pause.textContent = 'Pause';
   };
 
-  panels.forEach((panel, i) => panel.querySelector('button').addEventListener('click', () => { stop(); open(i); }));
-  lineup.addEventListener('focusin', stop);
+  lineup.style.setProperty('--pace', `${pace}ms`);
+  buttons.forEach((button, i) => button.addEventListener('click', () => { stop(); open(i); }));
+  banner.addEventListener('focusin', (event) => { if (event.target !== pause) stop(); });
   pause.addEventListener('click', () => (timer ? stop() : start()));
 
-  // On phones a panel changing height would push the page around while someone reads.
-  const still = matchMedia('(prefers-reduced-motion: reduce), (max-width: 40rem)').matches;
-  if (panels.length > 1 && !still) {
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
     pause.hidden = false;
     start();
   }

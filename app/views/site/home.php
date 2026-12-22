@@ -32,25 +32,39 @@ foreach ($dates as $i => $date) {
       <?php if (setting('hero_speaker_note')): ?><p><?= e(setting('hero_speaker_note')) ?></p><?php endif ?>
       <button class="lineup-pause" type="button" hidden>Pause</button>
     </div>
+    <div class="slides" id="slides">
+      <?php foreach ($speakers as $i => $s): ?>
+      <article class="slide<?= $i === 0 ? ' is-open' : '' ?>">
+        <div class="slide-photo">
+          <?php if ($s['photo']): ?>
+          <img class="focus-<?= e($s['photo_focus']) ?>" src="<?= e(asset($s['photo'])) ?>" alt="Portrait of <?= e($s['name']) ?>">
+          <?php else: ?>
+          <span class="initials" aria-hidden="true"><?= e(initials($s['name'])) ?></span>
+          <?php endif ?>
+        </div>
+        <div class="slide-text">
+          <h3><?= e($s['name']) ?></h3>
+          <?php if ($s['highlight']): ?><p class="slide-highlight"><?= e($s['highlight']) ?></p><?php endif ?>
+          <p><?= e($s['affiliation']) ?></p>
+          <a href="<?= e(url('/keynote-speakers') . '#' . slugify($s['name'])) ?>">Read biography<span class="sr-only"> of <?= e($s['name']) ?></span></a>
+        </div>
+      </article>
+      <?php endforeach ?>
+    </div>
+    <?php if (count($speakers) > 1): ?>
     <ul class="lineup" data-lineup>
       <?php foreach ($speakers as $i => $s): ?>
-      <li class="panel<?= $i === 0 ? ' is-open' : '' ?>">
+      <li><button type="button" aria-controls="slides"<?= $i === 0 ? ' aria-current="true"' : '' ?>>
         <?php if ($s['photo']): ?>
-        <img class="panel-photo focus-<?= e($s['photo_focus']) ?>" src="<?= e(asset($s['photo'])) ?>" alt="">
+        <img class="focus-<?= e($s['photo_focus']) ?>" src="<?= e(asset($s['photo'])) ?>" alt="">
         <?php else: ?>
-        <span class="panel-photo panel-initials" aria-hidden="true"><?= e(initials($s['name'])) ?></span>
+        <span class="initials" aria-hidden="true"><?= e(initials($s['name'])) ?></span>
         <?php endif ?>
-        <div class="panel-text">
-          <h3><button type="button" aria-expanded="<?= $i === 0 ? 'true' : 'false' ?>"><?= e($s['name']) ?></button></h3>
-          <div class="panel-more">
-            <?php if ($s['highlight']): ?><p class="panel-highlight"><?= e($s['highlight']) ?></p><?php endif ?>
-            <p><?= e($s['affiliation']) ?></p>
-            <a href="<?= e(url('/keynote-speakers') . '#' . slugify($s['name'])) ?>">Read biography<span class="sr-only"> of <?= e($s['name']) ?></span></a>
-          </div>
-        </div>
-      </li>
+        <span class="lineup-name"><?= e($s['name']) ?></span>
+      </button></li>
       <?php endforeach ?>
     </ul>
+    <?php endif ?>
   </div>
   <?php endif ?>
 </section>
