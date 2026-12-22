@@ -72,7 +72,7 @@ $canonical = $page ? absolute_url($path ?? ($isHome ? '/' : '/' . $page['slug'])
       <p class="footer-name"><?= e(setting('site_name')) ?></p>
       <ul>
         <?php foreach (['hero_dates' => 'calendar', 'hero_location' => 'pin'] as $key => $icon): if (setting($key)): ?>
-        <li><span><?= icon($icon) ?><?= e(setting($key)) ?></span></li>
+        <li><span><?= icon($icon) ?><span><?= e(setting($key)) ?></span></span></li>
         <?php endif; endforeach ?>
       </ul>
     </div>

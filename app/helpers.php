@@ -2,6 +2,7 @@
 
 use App\Auth;
 use App\Config;
+use App\Html;
 use App\Settings;
 
 /** Escape for HTML text and attributes. */
@@ -66,7 +67,8 @@ function view(string $name, array $data = [], ?string $layout = null): string
         }
     };
     $content = $render($name, $data);
-    return $layout ? $render($layout, ['content' => $content] + $data) : $content;
+    $html = $layout ? $render($layout, ['content' => $content] + $data) : $content;
+    return $layout === 'site/layout' ? Html::ordinals($html) : $html;
 }
 
 function redirect(string $path): never

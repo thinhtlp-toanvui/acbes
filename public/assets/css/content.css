@@ -32,3 +32,4 @@
 .prose th, .prose td { padding: .7em 1em .7em 0; border-bottom: 1px solid var(--lagoon-line); text-align: left; vertical-align: top; }
 .prose thead th { border-bottom: 2px solid var(--sea); font-weight: 600; }
 .prose td p, .prose th p { margin: 0; }
+sup { font-size: .62em; line-height: 0; vertical-align: baseline; position: relative; top: -.5em; }

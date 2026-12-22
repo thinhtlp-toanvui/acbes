@@ -69,4 +69,14 @@ final class Html
         $html = preg_replace('~<table\b.*?</table>~is', '<div class="table-scroll" tabindex="0">$0</div>', $html);
         return [$html, $toc];
     }
+
+    /** Raises the letters in 1st, 2nd, 9th... in visible text. Tags, attributes and form text are left alone. */
+    public static function ordinals(string $html): string
+    {
+        return preg_replace_callback(
+            '~<(head|script|style|textarea|select|svg|sup)\b.*?</\1>|<[^>]*>|(?<![\w.@/])(\d{1,3})(st|nd|rd|th)(?![\w@/]|\.\w)~s',
+            static fn(array $m) => isset($m[2]) && $m[2] !== '' ? "$m[2]<sup>$m[3]</sup>" : $m[0],
+            $html
+        ) ?? $html;
+    }
 }
