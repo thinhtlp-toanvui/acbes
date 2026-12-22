@@ -42,6 +42,10 @@ location ~* ^/uploads/.*\.(php|phtml|phar|html?|svg)$ { deny all; }
 location = /index.php { include fastcgi_params; fastcgi_param SCRIPT_FILENAME $document_root/index.php; fastcgi_pass unix:/run/php/php-fpm.sock; }
 ```
 
+### CloudPanel, khi site là loại Reverse Proxy
+
+Site loại này không có sẵn PHP. Dùng hai tệp trong `hosting/`: `start-php.sh` chạy PHP-FPM bằng chính tài khoản của site và được cron gọi mỗi phút; `nginx-vhost.conf` là nội dung thay cho tab Vhost. Root Directory phải là thư mục `public`. Nếu tạo được site loại PHP thì không cần hai tệp này.
+
 ## Tự đồng bộ lên hosting
 
 Mỗi lần nhánh mặc định trên GitHub có thay đổi, `.github/workflows/deploy.yml` kiểm tra cú pháp PHP rồi tải các tệp đã đổi lên hosting qua SSH. Lần đầu tải toàn bộ, các lần sau chỉ tải phần khác biệt.
