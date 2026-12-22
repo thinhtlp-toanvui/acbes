@@ -1,6 +1,7 @@
 /config/config.php
 /public/uploads/*
 !/public/uploads/.htaccess
+/public/wp-content/
 /storage/cache/*
 !/storage/cache/.gitkeep
 /storage/logs/*

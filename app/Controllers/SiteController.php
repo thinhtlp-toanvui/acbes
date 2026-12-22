@@ -46,7 +46,12 @@ final class SiteController
         if ($slug === 'home') {
             redirect('/');
         }
-        $page = $this->find($slug);
+        $page = DB::one('SELECT * FROM pages WHERE slug = ? AND is_published = 1', [$slug]);
+        if (!$page && ($target = (require dirname(__DIR__) . '/redirects.php')[$slug] ?? null)) {
+            header("Location: $target", true, 302);
+            exit;
+        }
+        $page ?? throw new HttpError(404);
         [$body, $toc] = Html::page($page['body']);
         $data = ['page' => $page, 'title' => $page['title'], 'body' => $body, 'toc' => $toc];
         switch ($page['template']) {

@@ -75,6 +75,8 @@ Thiết lập một lần:
 
 Những thứ không được đồng bộ, nên cũng không bị ghi đè: ảnh và tệp tải lên qua trang quản trị, `config/config.php`, cơ sở dữ liệu. Vì vậy khi website đã chạy trên hosting, hãy sửa nội dung ở trang quản trị của hosting; nội dung sửa trên máy cá nhân không tự chuyển lên. Mã nguồn thì ngược lại: chỉ sửa ở máy cá nhân rồi đẩy lên GitHub, vì tệp sửa thẳng trên hosting sẽ bị ghi đè khi tệp đó thay đổi trên GitHub.
 
+Địa chỉ ngắn của website cũ (`/share`, `/proceeding`, `/meeting`...) nằm trong `app/redirects.php`. Tệp cũ trong `wp-content/uploads` được chép thẳng vào `public/wp-content/` trên hosting, không nằm trong Git.
+
 Muốn tạm dừng, đổi `HOSTING_DEPLOY` thành `off`.
 
 ## Chuyển sang máy khác
