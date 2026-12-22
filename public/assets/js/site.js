@@ -96,6 +96,7 @@ if (lightbox) {
     image.src = photos[index].href;
     image.alt = photos[index].querySelector('img').alt;
     lightbox.querySelector('p').textContent = photos[index].dataset.caption;
+    lightbox.querySelector('span').textContent = `${index + 1} of ${photos.length}`;
   };
   document.querySelectorAll('[data-gallery]').forEach((gallery) => gallery.addEventListener('click', (event) => {
     const link = event.target.closest('a');

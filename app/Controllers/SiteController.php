@@ -62,12 +62,13 @@ final class SiteController
                 unset($group);
                 return view('site/committee', $data, 'site/layout');
             case 'editions':
-                $data['editions'] = DB::all('SELECT * FROM editions WHERE is_visible = 1 ORDER BY sort_order DESC, id DESC');
+                $data['editions'] = self::editions();
+                $counts = array_column(DB::all('SELECT edition_id, COUNT(*) AS n FROM edition_photos GROUP BY edition_id'), 'n', 'edition_id');
                 foreach ($data['editions'] as &$edition) {
-                    $edition['photos'] = DB::all('SELECT * FROM edition_photos WHERE edition_id = ? ORDER BY sort_order, id', [$edition['id']]);
-                    $edition['anchor'] = slugify($edition['name']) ?: 'edition-' . $edition['id'];
-                    // Headings inside a program are not part of the page outline; tables still need to scroll.
-                    [$edition['program']] = Html::page((string) $edition['program']);
+                    $edition['photo_count'] = (int) ($counts[$edition['id']] ?? 0);
+                    $edition['cover'] = $edition['photo_count']
+                        ? DB::value('SELECT path FROM edition_photos WHERE edition_id = ? ORDER BY sort_order, id LIMIT 1', [$edition['id']])
+                        : null;
                 }
                 unset($edition);
                 return view('site/editions', $data, 'site/layout');
@@ -75,6 +76,39 @@ final class SiteController
                 return view('site/contact', $data + ['form' => $form, 'errors' => $errors, 'sent' => isset($_GET['sent'])], 'site/layout');
         }
         return view('site/page', $data, 'site/layout');
+    }
+
+    /** Visible editions, newest first, each with the last part of its address. */
+    private static function editions(): array
+    {
+        $editions = DB::all('SELECT * FROM editions WHERE is_visible = 1 ORDER BY sort_order DESC, id DESC');
+        foreach ($editions as &$edition) {
+            $edition['slug'] = slugify($edition['name']) ?: 'edition-' . $edition['id'];
+        }
+        return $editions;
+    }
+
+    public function edition(string $slug, string $editionSlug): string
+    {
+        $page = $this->find($slug);
+        $editions = $page['template'] === 'editions' ? self::editions() : [];
+        $index = array_search($editionSlug, array_column($editions, 'slug'), true);
+        if ($index === false) {
+            throw new HttpError(404);
+        }
+        $edition = $editions[$index];
+        [$program] = Html::page((string) $edition['program']);
+        return view('site/edition', [
+            'page' => $page,
+            'title' => $edition['name'],
+            'path' => "/$slug/$editionSlug",
+            'description' => trim("{$edition['name']} {$edition['dates']} {$edition['location']}") . ': statistics, program and photos.',
+            'edition' => $edition,
+            'program' => $program,
+            'photos' => DB::all('SELECT * FROM edition_photos WHERE edition_id = ? ORDER BY sort_order, id', [$edition['id']]),
+            'newer' => $editions[$index - 1] ?? null,
+            'older' => $editions[$index + 1] ?? null,
+        ], 'site/layout');
     }
 
     public function contact(): string
@@ -124,9 +158,12 @@ final class SiteController
     {
         header('Content-Type: application/xml; charset=utf-8');
         $xml = '<?xml version="1.0" encoding="UTF-8"?>' . "\n" . '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">';
-        foreach (DB::all('SELECT slug, updated_at FROM pages WHERE is_published = 1 ORDER BY sort_order') as $page) {
+        foreach (DB::all('SELECT slug, template, updated_at FROM pages WHERE is_published = 1 ORDER BY sort_order') as $page) {
             $xml .= '<url><loc>' . e(absolute_url($page['slug'] === 'home' ? '/' : '/' . $page['slug'])) . '</loc><lastmod>'
                 . substr($page['updated_at'], 0, 10) . '</lastmod></url>';
+            foreach ($page['template'] === 'editions' ? self::editions() : [] as $edition) {
+                $xml .= '<url><loc>' . e(absolute_url("/{$page['slug']}/{$edition['slug']}")) . '</loc></url>';
+            }
         }
         return $xml . '</urlset>';
     }

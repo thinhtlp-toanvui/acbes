@@ -1,43 +1,27 @@
 <?php /** @var array $page @var string $body @var array $editions */ ?>
 <?= view('site/_head', ['page' => $page]) ?>
-<div class="wrap page-body<?= $editions ? ' has-toc' : '' ?>">
-  <?php if ($editions): ?>
-  <nav class="toc" aria-label="On this page">
-    <p>On this page</p>
-    <ul><?php foreach ($editions as $e): ?><li><a href="#<?= e($e['anchor']) ?>"><?= e($e['name']) ?></a></li><?php endforeach ?></ul>
-  </nav>
-  <?php endif ?>
-  <div>
-    <?php if ($body): ?><div class="prose"><?= $body ?></div><?php endif ?>
-    <?php foreach ($editions as $e): ?>
-    <section class="edition">
-      <h2 id="<?= e($e['anchor']) ?>"><?= e($e['name']) ?></h2>
-      <?php if ($e['dates'] || $e['location']): ?><p class="edition-when"><?= e(implode(', ', array_filter([$e['dates'], $e['location']]))) ?></p><?php endif ?>
-      <table class="edition-stats">
-        <caption class="sr-only">Statistics for <?= e($e['name']) ?></caption>
-        <thead><tr><th scope="col">Submissions</th><th scope="col">Countries and territories</th><th scope="col">Papers accepted</th></tr></thead>
-        <tbody><tr><?php foreach (['submissions', 'countries', 'accepted'] as $key): ?><td><?= e($e[$key] !== '' ? $e[$key] : 'n/a') ?></td><?php endforeach ?></tr></tbody>
-      </table>
-      <?php if ($e['program']): ?>
-      <details class="edition-program">
-        <summary>Program</summary>
-        <div class="prose"><?= $e['program'] ?></div>
-      </details>
+<div class="wrap page-body">
+  <?php if ($body): ?><div class="prose"><?= $body ?></div><?php endif ?>
+  <ul class="editions-list">
+    <?php foreach ($editions as $edition):
+        $when = implode(', ', array_filter([$edition['dates'], $edition['location']]));
+        $has = array_filter([
+            $edition['program'] || $edition['program_file'] ? 'Program' : '',
+            $edition['photo_count'] ? $edition['photo_count'] . ($edition['photo_count'] === 1 ? ' photo' : ' photos') : '',
+        ]); ?>
+    <li class="edition-row">
+      <?php if ($edition['cover']): ?>
+      <img class="edition-cover" src="<?= e(asset(App\Upload::thumb($edition['cover']))) ?>" alt="" loading="lazy">
+      <?php else: ?>
+      <span class="edition-cover" aria-hidden="true"><?= e(preg_match('/\b(?:19|20)\d\d\b/', $edition['name'], $year) ? $year[0] : initials($edition['name'])) ?></span>
       <?php endif ?>
-      <?php if ($e['program_file']): ?><p class="edition-file"><a href="<?= e(url($e['program_file'])) ?>">Download the program (PDF)<span class="sr-only"> of <?= e($e['name']) ?></span></a></p><?php endif ?>
-      <?php if ($e['photos']): ?>
-      <ul class="photos" data-gallery>
-        <?php foreach ($e['photos'] as $i => $photo): ?>
-        <li><a href="<?= e(asset($photo['path'])) ?>" data-caption="<?= e($photo['caption']) ?>"><img src="<?= e(asset($photo['path'])) ?>" alt="<?= e($photo['caption'] ?: $e['name'] . ', photo ' . ($i + 1)) ?>" loading="lazy"></a><?php if ($photo['caption']): ?><p><?= e($photo['caption']) ?></p><?php endif ?></li>
-        <?php endforeach ?>
-      </ul>
-      <?php endif ?>
-    </section>
+      <div>
+        <h2><a href="<?= e(url("{$page['slug']}/{$edition['slug']}")) ?>"><?= e($edition['name']) ?></a></h2>
+        <?php if ($when): ?><p class="edition-when"><?= e($when) ?></p><?php endif ?>
+        <?= view('site/_edition-stats', ['edition' => $edition]) ?>
+        <?php if ($has): ?><p class="edition-has"><?= e(implode(', ', $has)) ?></p><?php endif ?>
+      </div>
+    </li>
     <?php endforeach ?>
-  </div>
+  </ul>
 </div>
-<dialog class="lightbox" aria-label="Photo">
-  <img src="data:," alt="">
-  <p></p>
-  <div><button type="button" data-step="-1">Previous</button><button type="button" data-step="1">Next</button><button type="button" data-close>Close</button></div>
-</dialog>

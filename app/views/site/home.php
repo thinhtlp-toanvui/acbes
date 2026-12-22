@@ -90,7 +90,7 @@ foreach ($dates as $i => $date) {
       <thead><tr><th scope="col">Edition</th><th scope="col">Submissions</th><th scope="col">Countries and territories</th><th scope="col">Papers accepted</th></tr></thead>
       <tbody>
       <?php foreach ($editions as $row): ?>
-        <tr><th scope="row"><?php if ($editionsPage): ?><a href="<?= e(url($editionsPage) . '#' . slugify($row['name'])) ?>"><?= e($row['name']) ?></a><?php else: ?><?= e($row['name']) ?><?php endif ?></th><td><?= e($row['submissions']) ?></td><td><?= e($row['countries']) ?></td><td><?= e($row['accepted']) ?></td></tr>
+        <tr><th scope="row"><?php if ($editionsPage): ?><a href="<?= e(url($editionsPage . '/' . slugify($row['name']))) ?>"><?= e($row['name']) ?></a><?php else: ?><?= e($row['name']) ?><?php endif ?></th><td><?= e($row['submissions']) ?></td><td><?= e($row['countries']) ?></td><td><?= e($row['accepted']) ?></td></tr>
       <?php endforeach ?>
       </tbody>
     </table>

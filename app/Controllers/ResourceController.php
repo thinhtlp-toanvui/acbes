@@ -158,7 +158,9 @@ final class ResourceController
             $order = (int) DB::value("SELECT MAX(sort_order) FROM `$table` WHERE `$parent` = ?", [$id]);
             foreach (Upload::each("{$name}_new") as $file) {
                 try {
-                    DB::insert($table, [$parent => $id, 'path' => Upload::store($file), 'sort_order' => $order += 1]);
+                    $path = Upload::store($file);
+                    Upload::thumb($path);
+                    DB::insert($table, [$parent => $id, 'path' => $path, 'sort_order' => $order += 1]);
                 } catch (RuntimeException $error) {
                     flash("{$file['name']}: {$error->getMessage()}", 'error');
                 }

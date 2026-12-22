@@ -41,7 +41,7 @@ final class Resources
             ],
             'editions' => [
                 'table' => 'editions', 'permission' => 'schedule', 'title' => 'Các kỳ trước', 'one' => 'kỳ hội thảo',
-                'intro' => 'Dùng cho bảng thống kê ở trang chủ và trang Previous conferences. Xếp từ kỳ cũ đến kỳ mới; trang Previous conferences tự hiện kỳ mới nhất trước.',
+                'intro' => 'Mỗi kỳ có một trang riêng với bảng thống kê, program và ảnh. Trang Previous conferences và bảng ở trang chủ dẫn tới các trang này. Xếp từ kỳ cũ đến kỳ mới; trang Previous conferences tự hiện kỳ mới nhất trước.',
                 'sortable' => true, 'view' => '/previous-conferences',
                 'columns' => ['name' => 'Kỳ', 'submissions' => 'Bài gửi', 'countries' => 'Quốc gia', 'accepted' => 'Bài nhận', 'is_visible' => 'Hiện'],
                 'fields' => [
@@ -51,9 +51,9 @@ final class Resources
                     'submissions' => ['label' => 'Số bài gửi', 'type' => 'text', 'max' => 20],
                     'countries' => ['label' => 'Số quốc gia và vùng lãnh thổ', 'type' => 'text', 'max' => 20],
                     'accepted' => ['label' => 'Số bài được nhận', 'type' => 'text', 'max' => 20],
-                    'program' => ['label' => 'Program', 'type' => 'html', 'help' => 'Hiện dưới dạng thu gọn, người xem bấm để mở.'],
+                    'program' => ['label' => 'Program', 'type' => 'html'],
                     'program_file' => ['label' => 'Tệp program (PDF)', 'type' => 'file', 'help' => 'Hiện thành liên kết tải về. Có thể dùng thay cho hoặc cùng với phần nội dung ở trên.'],
-                    'photos' => ['label' => 'Hình ảnh nổi bật', 'type' => 'gallery', 'table' => 'edition_photos', 'parent' => 'edition_id'],
+                    'photos' => ['label' => 'Hình ảnh nổi bật', 'type' => 'gallery', 'help' => 'Ảnh có thứ tự nhỏ nhất dùng làm ảnh đại diện của kỳ này.', 'table' => 'edition_photos', 'parent' => 'edition_id'],
                     'is_visible' => $visible,
                 ],
             ],

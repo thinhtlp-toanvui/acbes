@@ -2,10 +2,11 @@
 /** @var string $content @var string $title @var ?array $page */
 use App\Controllers\SiteController;
 
+$path ??= null;
 $isHome = ($page['slug'] ?? '') === 'home';
-$description = ($page['meta_description'] ?? '') ?: (($page['lead_text'] ?? '') ?: setting('meta_description'));
+$description = $description ?? ($page['meta_description'] ?? '') ?: (($page['lead_text'] ?? '') ?: setting('meta_description'));
 $pageTitle = $isHome ? setting('site_name') . ': ' . setting('conference_title') : $title . ' | ' . setting('site_name');
-$canonical = $page ? absolute_url($isHome ? '/' : '/' . $page['slug']) : null;
+$canonical = $page ? absolute_url($path ?? ($isHome ? '/' : '/' . $page['slug'])) : null;
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -46,9 +47,10 @@ $canonical = $page ? absolute_url($isHome ? '/' : '/' . $page['slug']) : null;
   <nav class="site-nav" id="site-nav" aria-label="Main">
     <ul class="wrap">
       <?php
-      $link = static function (array $item) use ($page): void {
-          $current = ($page['slug'] ?? '') === $item['slug']; ?>
-          <li><a href="<?= e(url($item['slug'] === 'home' ? '/' : $item['slug'])) ?>"<?= $current ? ' aria-current="page"' : '' ?>><?= e($item['nav_label'] ?: $item['title']) ?></a></li>
+      $link = static function (array $item) use ($page, $path): void {
+          $current = ($page['slug'] ?? '') === $item['slug'];
+          $mark = isset($path) ? 'true' : 'page'; ?>
+          <li><a href="<?= e(url($item['slug'] === 'home' ? '/' : $item['slug'])) ?>"<?= $current ? " aria-current=\"$mark\"" : '' ?>><?= e($item['nav_label'] ?: $item['title']) ?></a></li>
       <?php };
       foreach (SiteController::nav() as $i => $entry):
           if ($entry['group'] === ''): $link($entry['pages'][0]); continue; endif;

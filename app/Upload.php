@@ -118,8 +118,42 @@ final class Upload
         };
     }
 
+    /**
+     * Small copy of a photo for galleries, made once and then reused.
+     * Falls back to the original when a copy cannot be made.
+     */
+    public static function thumb(string $path): string
+    {
+        static $made = 0;
+        $thumb = self::thumbPath($path);
+        $target = PUBLIC_DIR . "/$thumb";
+        if (is_file($target)) {
+            return $thumb;
+        }
+        $source = PUBLIC_DIR . "/$path";
+        // Keeps one page view from timing out if many copies are missing at once.
+        if ($made >= 12 || !is_file($source) || !($image = @imagecreatefromstring((string) file_get_contents($source)))) {
+            return $path;
+        }
+        $made++;
+        $scale = min(1, 900 / imagesx($image), 900 / imagesy($image));
+        $width = max(1, (int) round(imagesx($image) * $scale));
+        $height = max(1, (int) round(imagesy($image) * $scale));
+        $copy = imagecreatetruecolor($width, $height);
+        imagefill($copy, 0, 0, imagecolorallocate($copy, 255, 255, 255));
+        imagecopyresampled($copy, $image, 0, 0, 0, 0, $width, $height, imagesx($image), imagesy($image));
+        @mkdir(dirname($target), 0755, true);
+        return is_writable(dirname($target)) && imagejpeg($copy, $target, 82) ? $thumb : $path;
+    }
+
+    private static function thumbPath(string $path): string
+    {
+        return 'uploads/thumbs/' . md5($path) . '.jpg';
+    }
+
     public static function delete(string $path): void
     {
+        @unlink(PUBLIC_DIR . '/' . self::thumbPath($path));
         $file = realpath(PUBLIC_DIR . '/' . $path);
         $root = realpath(PUBLIC_DIR . '/uploads');
         if ($file && $root && str_starts_with($file, $root . DIRECTORY_SEPARATOR)) {

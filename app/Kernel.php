@@ -91,6 +91,7 @@ final class Kernel
             ['GET', '/', [SiteController::class, 'home'], null],
             ['POST', '/contact', [SiteController::class, 'contact'], null],
             ['GET', '/([a-z0-9-]+)', [SiteController::class, 'page'], null],
+            ['GET', '/([a-z0-9-]+)/([a-z0-9-]+)', [SiteController::class, 'edition'], null],
         ];
     }
 
