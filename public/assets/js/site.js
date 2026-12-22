@@ -7,6 +7,47 @@ menuButton?.addEventListener('click', () => {
   menuButton.textContent = open ? 'Close' : 'Menu';
 });
 
+// Menu groups open on hover with a mouse, and on click or Enter for touch and keyboard.
+const groups = [...document.querySelectorAll('.nav-group')];
+const wide = matchMedia('(min-width: 52.01rem)');
+const setGroup = (group, open) => {
+  group.classList.toggle('is-open', open);
+  group.querySelector('button').setAttribute('aria-expanded', open);
+};
+const closeGroups = (except) => groups.forEach((group) => group !== except && setGroup(group, false));
+groups.forEach((group) => {
+  const button = group.querySelector('button');
+  group.addEventListener('pointerenter', (event) => {
+    if (event.pointerType !== 'mouse' || !wide.matches) return;
+    closeGroups(group);
+    setGroup(group, true);
+  });
+  group.addEventListener('pointerleave', (event) => {
+    if (event.pointerType === 'mouse' && wide.matches) setGroup(group, false);
+  });
+  button.addEventListener('click', (event) => {
+    if (wide.matches) {
+      closeGroups(group);
+      // Hover has already opened it; closing on click would feel like a miss.
+      if (event.pointerType === 'mouse') return setGroup(group, true);
+    }
+    setGroup(group, !group.classList.contains('is-open'));
+  });
+  group.addEventListener('focusout', (event) => {
+    if (wide.matches && !group.contains(event.relatedTarget)) setGroup(group, false);
+  });
+  group.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape' || !group.classList.contains('is-open')) return;
+    setGroup(group, false);
+    button.focus();
+  });
+  if (!wide.matches && group.classList.contains('is-current')) setGroup(group, true);
+});
+document.addEventListener('pointerdown', (event) => {
+  if (wide.matches && !event.target.closest('.nav-group')) closeGroups();
+});
+wide.addEventListener('change', () => closeGroups());
+
 // Keynote banner: one panel open at a time. It advances by itself until the visitor takes over.
 const lineup = document.querySelector('[data-lineup]');
 if (lineup) {

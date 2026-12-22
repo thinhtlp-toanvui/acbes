@@ -10,9 +10,20 @@ use App\RateLimit;
 
 final class SiteController
 {
+    /**
+     * Main menu in order. Pages sharing a group sit in one drop-down, placed where its first page is.
+     * @return array<int, array{group: string, pages: array}> group is '' for a plain link
+     */
     public static function nav(): array
     {
-        return DB::all('SELECT slug, title, nav_label FROM pages WHERE is_published = 1 AND in_nav = 1 ORDER BY sort_order, id');
+        $menu = [];
+        foreach (DB::all('SELECT slug, title, nav_label, nav_group FROM pages WHERE is_published = 1 AND in_nav = 1 ORDER BY sort_order, id') as $page) {
+            $group = $page['nav_group'];
+            $key = $group === '' ? 'page:' . $page['slug'] : 'group:' . mb_strtolower($group);
+            $menu[$key] ??= ['group' => $group, 'pages' => []];
+            $menu[$key]['pages'][] = $page;
+        }
+        return array_values($menu);
     }
 
     public function home(): string

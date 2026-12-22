@@ -23,10 +23,20 @@ a { color: var(--sea); }
 .partners img + img { height: 2.1rem; }
 .menu-button { display: none; padding: .6rem 1rem; border: 1px solid var(--sea); border-radius: 6px; background: none; color: var(--sea-deep); font: 600 .95rem/1.3 var(--text); cursor: pointer; }
 .site-nav { border-top: 1px solid var(--lagoon); }
-.site-nav ul { display: flex; flex-wrap: wrap; gap: 0 1.75rem; padding: 0; list-style: none; margin-block: 0; }
-.site-nav a { display: block; padding: .8rem 0 .7rem; border-bottom: 3px solid transparent; color: var(--ink); font-size: .95rem; text-decoration: none; }
-.site-nav a:hover { color: var(--sun); }
+.site-nav .wrap { display: flex; flex-wrap: wrap; gap: 0 1.75rem; padding: 0; list-style: none; margin-block: 0; }
+.site-nav a, .nav-group button { display: block; padding: .8rem 0 .7rem; border: 0; border-bottom: 3px solid transparent; background: none; color: var(--ink); font: 400 1rem/1.65 var(--text); text-decoration: none; cursor: pointer; }
+.site-nav a:hover, .nav-group button:hover { color: var(--sun); }
+.nav-group { position: relative; }
+.nav-group button::after { content: ''; display: inline-block; width: .45em; height: .45em; margin: 0 .15em .2em .55em; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.nav-group.is-current button { border-color: var(--sun); color: var(--sea-deep); font-weight: 600; }
+.nav-group ul { display: none; margin: 0; padding: .5rem 0; list-style: none; }
+.nav-group.is-open ul, html:not(.js) .nav-group:hover ul, html:not(.js) .nav-group:focus-within ul { display: block; }
 .site-nav a[aria-current] { border-color: var(--sun); color: var(--sea-deep); font-weight: 600; }
+@media (min-width: 52.01rem) {
+  .nav-group ul { position: absolute; top: 100%; left: -1.25rem; z-index: 5; min-width: 14rem; background: #fff; border: 1px solid var(--lagoon-line); border-top: 0; box-shadow: 0 .75rem 1.5rem rgb(0 66 74 / .14); }
+  .nav-group ul a { padding: .55rem 1.25rem; border-bottom: 0; white-space: nowrap; }
+  .nav-group ul a:hover, .nav-group ul a[aria-current] { background: var(--lagoon); color: var(--sea-deep); }
+}
 
 /* Keynote banner */
 .hero { display: grid; grid-template-columns: minmax(23rem, 37fr) 63fr; background: var(--sea-deep); color: #fff; }
@@ -182,8 +192,12 @@ span.bio-photo { font-size: 7rem; }
   .js .menu-button { display: block; }
   .js .site-nav { display: none; }
   .js .site-nav.is-open { display: block; }
-  .site-nav ul { display: block; padding-block: .5rem 1rem; }
-  .site-nav a { padding: .65rem 0; border-bottom: 1px solid var(--lagoon); font-size: 1.05rem; }
+  .site-nav .wrap { display: block; padding-block: .5rem 1rem; }
+  .site-nav a, .nav-group button, .nav-group.is-current button { width: 100%; padding: .65rem 0; border-bottom: 1px solid var(--lagoon); font-size: 1.05rem; text-align: left; }
+  .nav-group button { display: flex; justify-content: space-between; align-items: center; }
+  .nav-group button::after { margin-right: .4em; }
+  .nav-group.is-open button::after { margin-bottom: -.2em; transform: rotate(-135deg); }
+  .nav-group ul { padding: 0 0 .5rem 1.25rem; }
   .site-nav a[aria-current] { border-color: var(--lagoon); color: var(--sun); }
   .masthead { gap: 1rem; }
   .masthead-cta { display: none; }

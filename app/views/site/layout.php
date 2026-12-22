@@ -45,8 +45,18 @@ $canonical = $page ? absolute_url($isHome ? '/' : '/' . $page['slug']) : null;
   </div>
   <nav class="site-nav" id="site-nav" aria-label="Main">
     <ul class="wrap">
-      <?php foreach (SiteController::nav() as $item): $current = ($page['slug'] ?? '') === $item['slug']; ?>
-      <li><a href="<?= e(url($item['slug'] === 'home' ? '/' : $item['slug'])) ?>"<?= $current ? ' aria-current="page"' : '' ?>><?= e($item['nav_label'] ?: $item['title']) ?></a></li>
+      <?php
+      $link = static function (array $item) use ($page): void {
+          $current = ($page['slug'] ?? '') === $item['slug']; ?>
+          <li><a href="<?= e(url($item['slug'] === 'home' ? '/' : $item['slug'])) ?>"<?= $current ? ' aria-current="page"' : '' ?>><?= e($item['nav_label'] ?: $item['title']) ?></a></li>
+      <?php };
+      foreach (SiteController::nav() as $i => $entry):
+          if ($entry['group'] === ''): $link($entry['pages'][0]); continue; endif;
+          $inside = in_array($page['slug'] ?? '', array_column($entry['pages'], 'slug'), true); ?>
+      <li class="nav-group<?= $inside ? ' is-current' : '' ?>">
+        <button type="button" aria-expanded="false" aria-controls="nav-group-<?= $i ?>"><?= e($entry['group']) ?></button>
+        <ul id="nav-group-<?= $i ?>"><?php foreach ($entry['pages'] as $item) { $link($item); } ?></ul>
+      </li>
       <?php endforeach ?>
     </ul>
   </nav>

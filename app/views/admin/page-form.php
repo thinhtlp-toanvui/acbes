@@ -21,6 +21,7 @@ $isHome = $page['slug'] === 'home' && $page['id'];
     <?php if (!$page['is_system']): ?><?= view('admin/_field', ['name' => 'slug', 'label' => 'Địa chỉ trang', 'value' => $page['slug'], 'max' => 120, 'error' => $errors['slug'] ?? null, 'help' => 'Ví dụ: call-for-papers. Để trống thì tạo từ tiêu đề. Đổi địa chỉ sẽ làm hỏng các liên kết cũ.']) ?><?php endif ?>
     <?= view('admin/_field', ['name' => 'nav_label', 'label' => 'Tên trên menu', 'value' => $page['nav_label'], 'max' => 80, 'help' => 'Để trống thì dùng tiêu đề.']) ?>
     <?php if (!$isHome): ?>
+    <?= view('admin/_field', ['name' => 'nav_group', 'label' => 'Nhóm menu', 'value' => $page['nav_group'], 'max' => 80, 'suggestions' => $groups, 'help' => 'Các trang cùng nhóm nằm chung một menu xổ xuống. Chọn nhóm có sẵn, gõ tên mới để tạo nhóm, hoặc để trống để trang nằm ngoài cùng.']) ?>
     <?= view('admin/_field', ['name' => 'in_nav', 'label' => 'Hiện trên menu', 'type' => 'bool', 'value' => $page['in_nav']]) ?>
     <?= view('admin/_field', ['name' => 'is_published', 'label' => 'Hiển thị công khai', 'type' => 'bool', 'value' => $page['is_published']]) ?>
     <?php endif ?>

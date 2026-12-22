@@ -8,7 +8,7 @@ namespace App;
  */
 final class Migrator
 {
-    private const LATEST = 1;
+    private const LATEST = 2;
 
     public static function run(): void
     {
@@ -66,6 +66,21 @@ final class Migrator
                 'body' => '', 'template' => 'editions', 'is_system' => 1,
                 'sort_order' => $contact === false ? 1000 : (int) $contact - 1,
             ]);
+        }
+    }
+
+    /** Drop-down groups in the main menu. */
+    private static function step2(): void
+    {
+        self::addColumn('pages', 'nav_group', "VARCHAR(80) NOT NULL DEFAULT '' AFTER nav_label");
+        foreach ([
+            'For authors' => ['call-for-papers', 'submission', 'publication'],
+            'Conference' => ['registration', 'keynote-speakers', 'program', 'venue'],
+            'About' => ['committee', 'previous-conferences'],
+        ] as $group => $slugs) {
+            foreach ($slugs as $slug) {
+                DB::run("UPDATE pages SET nav_group = ?, updated_at = updated_at WHERE slug = ? AND nav_group = ''", [$group, $slug]);
+            }
         }
     }
 }

@@ -22,7 +22,7 @@ final class PageController
 
     public function create(): string
     {
-        return $this->form(['id' => null, 'slug' => '', 'title' => '', 'nav_label' => '', 'lead_text' => '', 'body' => '', 'meta_description' => '', 'template' => 'default', 'in_nav' => 1, 'is_published' => 0, 'is_system' => 0]);
+        return $this->form(['id' => null, 'slug' => '', 'title' => '', 'nav_label' => '', 'nav_group' => '', 'lead_text' => '', 'body' => '', 'meta_description' => '', 'template' => 'default', 'in_nav' => 1, 'is_published' => 0, 'is_system' => 0]);
     }
 
     public function edit(int $id): string
@@ -40,6 +40,7 @@ final class PageController
             'page' => $page,
             'errors' => $errors,
             'editor' => true,
+            'groups' => array_column(DB::all("SELECT DISTINCT nav_group FROM pages WHERE nav_group <> '' ORDER BY nav_group"), 'nav_group'),
             'revisions' => $page['id'] ? DB::all('SELECT r.id, r.created_at, u.name AS editor FROM page_revisions r LEFT JOIN users u ON u.id = r.user_id WHERE r.page_id = ? ORDER BY r.id DESC LIMIT 20', [$page['id']]) : [],
         ], 'admin/layout');
     }
@@ -88,6 +89,7 @@ final class PageController
         if (can('pages.manage')) {
             $data['nav_label'] = mb_substr(input('nav_label'), 0, 80);
             if (($page['slug'] ?? '') !== 'home') {
+                $data['nav_group'] = mb_substr(input('nav_group'), 0, 80);
                 $data['in_nav'] = isset($_POST['in_nav']) ? 1 : 0;
                 $data['is_published'] = isset($_POST['is_published']) ? 1 : 0;
             }

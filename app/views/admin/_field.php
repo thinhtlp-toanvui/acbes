@@ -56,7 +56,8 @@ $attributes = "id=\"$name\" name=\"$name\"" . ($describe ? ' aria-describedby="'
     </div>
   </div>
   <?php else: ?>
-  <input type="<?= e($type) ?>" <?= $attributes ?> value="<?= e($value) ?>"<?= isset($max) ? ' maxlength="' . (int) $max . '"' : '' ?><?= isset($autocomplete) ? ' autocomplete="' . e($autocomplete) . '"' : '' ?>>
+  <input type="<?= e($type) ?>" <?= $attributes ?> value="<?= e($value) ?>"<?= isset($max) ? ' maxlength="' . (int) $max . '"' : '' ?><?= isset($autocomplete) ? ' autocomplete="' . e($autocomplete) . '"' : '' ?><?= !empty($suggestions) ? ' list="l-' . e($name) . '"' : '' ?>>
+  <?php if (!empty($suggestions)): ?><datalist id="l-<?= e($name) ?>"><?php foreach ($suggestions as $text): ?><option value="<?= e($text) ?>"><?php endforeach ?></datalist><?php endif ?>
   <?php endif ?>
 <?php endif ?>
   <?php if ($help): ?><p class="help" id="h-<?= e($name) ?>"><?= e($help) ?></p><?php endif ?>
