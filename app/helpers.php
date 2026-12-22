@@ -140,3 +140,18 @@ function slugify(string $text): string
     }
     return trim(preg_replace('/[^a-z0-9]+/', '-', mb_strtolower($text)), '-');
 }
+
+/** Decorative line icon; the text next to it carries the meaning. */
+function icon(string $name): string
+{
+    $shapes = [
+        'calendar' => '<rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 2.75V7M16 2.75V7"/>',
+        'pin' => '<path d="M12 21.25s7-6.1 7-11.5a7 7 0 0 0-14 0c0 5.4 7 11.5 7 11.5Z"/><circle cx="12" cy="9.75" r="2.5"/>',
+        'mail' => '<rect x="2.75" y="4.75" width="18.5" height="14.5" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/>',
+        'submit' => '<path d="M13.5 2.75H6.75a2 2 0 0 0-2 2v14.5a2 2 0 0 0 2 2h10.5a2 2 0 0 0 2-2V8.5ZM13.5 2.75V8.5h5.75M12 17.75v-6M9.5 14l2.5-2.5 2.5 2.5"/>',
+        'web' => '<circle cx="12" cy="12" r="9.25"/><path d="M2.75 12h18.5M12 2.75c2.6 2.6 3.9 5.7 3.9 9.25s-1.3 6.65-3.9 9.25c-2.6-2.6-3.9-5.7-3.9-9.25S9.4 5.35 12 2.75Z"/>',
+        'facebook' => '<circle cx="12" cy="12" r="9.25"/><path d="M12.25 21V10.75a2.5 2.5 0 0 1 2.5-2.5H16M9.25 13H15"/>',
+        'linkedin' => '<rect x="3" y="3" width="18" height="18" rx="2.5"/><path d="M8 11v5.5M8 7.5v.01M12 16.5V11M12 13.25a2.25 2.25 0 0 1 4.5 0v3.25"/>',
+    ];
+    return '<svg class="icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' . $shapes[$name] . '</svg>';
+}

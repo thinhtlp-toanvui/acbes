@@ -70,13 +70,17 @@ $canonical = $page ? absolute_url($path ?? ($isHome ? '/' : '/' . $page['slug'])
   <div class="wrap footer-grid">
     <div>
       <p class="footer-name"><?= e(setting('site_name')) ?></p>
-      <p><?= e(setting('hero_dates')) ?><br><?= e(setting('hero_location')) ?></p>
+      <ul>
+        <?php foreach (['hero_dates' => 'calendar', 'hero_location' => 'pin'] as $key => $icon): if (setting($key)): ?>
+        <li><span><?= icon($icon) ?><?= e(setting($key)) ?></span></li>
+        <?php endif; endforeach ?>
+      </ul>
     </div>
     <p class="footer-about"><?= nl2br(e(setting('footer_text'))) ?></p>
     <ul>
-      <li><a href="mailto:<?= e(setting('contact_email')) ?>"><?= e(setting('contact_email')) ?></a></li>
-      <?php foreach (['submission_url' => 'ACBES submission portal', 'journal_url' => 'JABES on Emerald', 'facebook_url' => 'Facebook', 'linkedin_url' => 'LinkedIn'] as $key => $label): if (setting($key)): ?>
-      <li><a href="<?= e(setting($key)) ?>"><?= $label ?></a></li>
+      <li><a href="mailto:<?= e(setting('contact_email')) ?>"><?= icon('mail') ?><?= e(setting('contact_email')) ?></a></li>
+      <?php foreach (['submission_url' => ['submit', 'ACBES submission portal'], 'journal_url' => ['web', 'JABES on Emerald'], 'facebook_url' => ['facebook', 'Facebook'], 'linkedin_url' => ['linkedin', 'LinkedIn']] as $key => [$icon, $label]): if (setting($key)): ?>
+      <li><a href="<?= e(setting($key)) ?>"><?= icon($icon) ?><?= $label ?></a></li>
       <?php endif; endforeach ?>
     </ul>
   </div>

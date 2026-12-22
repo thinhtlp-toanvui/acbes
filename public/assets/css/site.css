@@ -188,7 +188,13 @@ span.bio-photo { font-size: 7rem; }
 .footer-name { color: #fff; font: 700 1.6rem/1.2 var(--display); }
 .footer-about { max-width: 48ch; }
 .site-footer ul { margin: 0; padding: 0; list-style: none; }
-.site-footer a { display: inline-block; padding: .2rem 0; color: #fff; text-underline-offset: .2em; }
+.footer-name + ul { margin-top: .75rem; }
+.site-footer li > * { display: inline-flex; align-items: center; gap: .7rem; padding: .3rem 0; }
+.site-footer a { color: #fff; text-decoration: none; text-underline-offset: .2em; }
+.site-footer a:hover { text-decoration: underline; }
+.footer-about + ul { margin-top: -.3rem; }
+.site-footer .icon { flex: none; color: #8fc9cb; }
+.site-footer a:hover .icon { color: #fff; }
 .site-footer :focus-visible { outline-color: #fff; }
 
 @media (max-width: 64rem) {
