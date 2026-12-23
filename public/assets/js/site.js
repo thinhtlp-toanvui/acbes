@@ -53,15 +53,22 @@ const lineup = document.querySelector('[data-lineup]');
 if (lineup) {
   const pace = 7000;
   const banner = lineup.closest('.hero-speakers');
+  const stage = banner.querySelector('.slides');
   const slides = [...banner.querySelectorAll('.slide')];
   const buttons = [...lineup.querySelectorAll('button')];
   const pause = banner.querySelector('.lineup-pause');
   let current = 0;
   let timer = null;
 
-  const open = (index) => {
+  const open = (index, back = index < current) => {
+    if (index === current) return;
+    stage.classList.add('has-moved');
+    stage.classList.toggle('is-back', back);
+    slides.forEach((slide, i) => {
+      slide.classList.toggle('is-leaving', i === current);
+      slide.classList.toggle('is-open', i === index);
+    });
     current = index;
-    slides.forEach((slide, i) => slide.classList.toggle('is-open', i === index));
     buttons.forEach((button, i) => (i === index ? button.setAttribute('aria-current', 'true') : button.removeAttribute('aria-current')));
   };
   const stop = () => {
@@ -71,7 +78,7 @@ if (lineup) {
     pause.textContent = 'Play';
   };
   const start = () => {
-    timer = setInterval(() => open((current + 1) % slides.length), pace);
+    timer = setInterval(() => open((current + 1) % slides.length, false), pace);
     lineup.classList.add('is-playing');
     pause.textContent = 'Pause';
   };

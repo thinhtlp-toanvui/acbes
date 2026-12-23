@@ -60,19 +60,31 @@ a { color: var(--sea); }
 /* All slides share one cell, so the banner keeps its height while they change. */
 .slides { display: grid; }
 .slide { display: grid; grid-template-columns: minmax(0, 23rem) minmax(0, 1fr); gap: 2.5rem; align-items: center; }
-.js .slide { grid-area: 1 / 1; visibility: hidden; transition: visibility 0s .8s; }
-.js .slide.is-open { z-index: 1; visibility: visible; transition: none; }
-/* Photos blend into each other. Text leaves before the next name arrives, so the two never overlap. */
-.js .slide-photo { opacity: 0; transition: opacity .8s ease; }
-.js .slide-text { opacity: 0; transition: opacity .2s; }
-.js .slide.is-open > * { opacity: 1; }
-.js .slide.is-open .slide-text { transition: opacity .5s .3s; }
 .slide + .slide { margin-top: 2rem; }
-.js .slide + .slide { margin-top: 0; }
+.js .slide { grid-area: 1 / 1; margin-top: 0; visibility: hidden; }
+.js .slide.is-leaving { visibility: visible; }
+.js .slide.is-open { z-index: 1; visibility: visible; }
 .slide-photo { align-self: stretch; position: relative; min-height: 26rem; overflow: hidden; background: #f3d9c8; }
 .slide-photo > * { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; }
-.js .slide-photo > * { transform: scale(1.07); transition: transform 0s .8s; }
-.js .slide.is-open .slide-photo > * { transform: none; transition: transform 7s cubic-bezier(.2, .6, .3, 1); }
+
+/* Changing speaker: an orange edge sweeps across and uncovers the next portrait over the last one,
+   so two faces never blend. --from is 1 when moving forward and -1 when moving back. */
+.slides { --from: 1; --sweep: .9s cubic-bezier(.6, 0, .25, 1); --hidden: inset(0 0 0 100%); }
+.slides.is-back { --from: -1; --hidden: inset(0 100% 0 0); }
+.slides.has-moved .is-open .slide-photo { animation: uncover var(--sweep) backwards, edge 1s; }
+.slides.has-moved .is-open .slide-photo > * { animation: uncover var(--sweep) .05s backwards, settle 1.5s cubic-bezier(.2, .7, .2, 1) .05s backwards; }
+.is-leaving .slide-photo > * { animation: give-way var(--sweep) forwards; }
+.is-leaving .slide-text { opacity: 0; transition: opacity .25s; }
+.slides.has-moved .is-open .slide-text > * { animation: rise .7s cubic-bezier(.2, .7, .2, 1) calc(.4s + var(--line, 3) * .08s) backwards; }
+.slide-text > :nth-child(1) { --line: 0; }
+.slide-text > :nth-child(2) { --line: 1; }
+.slide-text > :nth-child(3) { --line: 2; }
+@keyframes uncover { from { clip-path: var(--hidden); } to { clip-path: inset(0); } }
+@keyframes edge { from, to { background: var(--sun); } }
+@keyframes settle { from { transform: translateX(calc(var(--from) * 9%)) scale(1.18); } }
+@keyframes give-way { to { transform: translateX(calc(var(--from) * -9%)) scale(1.18); } }
+/* Each line comes up from behind its own baseline. */
+@keyframes rise { from { transform: translateY(100%); clip-path: inset(0 0 100%); } to { clip-path: inset(0 0 -25%); } }
 .slide h3 { color: var(--sea-deep); font: 700 clamp(2rem, 3vw, 2.9rem)/1.05 var(--display); letter-spacing: -.025em; text-wrap: balance; }
 .slide-text p { margin-top: 1rem; line-height: 1.55; }
 .slide-text .slide-highlight { color: var(--sun); font: 650 1.2rem/1.35 var(--display); }
